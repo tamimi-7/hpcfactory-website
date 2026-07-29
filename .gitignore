@@ -1,0 +1,17 @@
+# Runtime data (contact form submissions) — keep the folder's .htaccess (deployment security),
+# ignore only the log file itself.
+/data/*.log
+*.log
+
+# Local tooling / preview config (machine-specific)
+.claude/
+
+# Dependencies
+/vendor/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" width="1440" height="900">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#16243f"/>
+      <stop offset="42%" stop-color="#0b1730"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffcf7a" stop-opacity=".55"/>
+      <stop offset="55%" stop-color="#f5a524" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#f5a524" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="copper" cx="40%" cy="36%" r="72%">
+      <stop offset="0%" stop-color="#ffe0a3"/>
+      <stop offset="38%" stop-color="#f6b257"/>
+      <stop offset="74%" stop-color="#d98a2f"/>
+      <stop offset="100%" stop-color="#a85e1c"/>
+    </radialGradient>
+    <radialGradient id="sheath" cx="42%" cy="34%" r="80%">
+      <stop offset="0%" stop-color="#23262e"/>
+      <stop offset="60%" stop-color="#15171d"/>
+      <stop offset="100%" stop-color="#0a0b0f"/>
+    </radialGradient>
+    <radialGradient id="hi" cx="38%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".5"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="strands" width="30" height="26" patternUnits="userSpaceOnUse">
+      <rect width="30" height="26" fill="#b9731d"/>
+      <circle cx="0"  cy="0"  r="8.4" fill="#f3b25a"/>
+      <circle cx="30" cy="0"  r="8.4" fill="#f3b25a"/>
+      <circle cx="0"  cy="26" r="8.4" fill="#f3b25a"/>
+      <circle cx="30" cy="26" r="8.4" fill="#f3b25a"/>
+      <circle cx="15" cy="13" r="8.4" fill="#e49a3f"/>
+    </pattern>
+  </defs>
+
+  <!-- background -->
+  <rect width="1440" height="900" fill="url(#bg)"/>
+
+  <!-- faint depth rings -->
+  <g fill="none" stroke="#5b7bb8" opacity=".10">
+    <circle cx="720" cy="450" r="430"/>
+    <circle cx="720" cy="450" r="520"/>
+    <circle cx="720" cy="450" r="610"/>
+  </g>
+
+  <!-- glow behind the cable -->
+  <circle cx="720" cy="450" r="430" fill="url(#coreGlow)"/>
+
+  <!-- outer sheath -->
+  <circle cx="720" cy="450" r="350" fill="url(#sheath)"/>
+  <circle cx="720" cy="450" r="350" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="6"/>
+  <circle cx="720" cy="450" r="318" fill="none" stroke="#2c2f38" stroke-width="3" opacity=".7"/>
+  <ellipse cx="640" cy="330" rx="150" ry="90" fill="url(#hi)" opacity=".35"/>
+
+  <!-- six insulated cores around the centre -->
+  <g>
+    <!-- top -->
+    <g transform="translate(720,272)">
+      <circle r="86" fill="#2a6fd6"/><circle r="86" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="4"/>
+      <circle r="40" fill="url(#strands)"/><circle r="40" fill="none" stroke="#7a4a16" stroke-width="3"/>
+      <ellipse cx="-26" cy="-30" rx="34" ry="20" fill="#fff" opacity=".18"/>
+    </g>
+    <!-- top-right -->
+    <g transform="translate(874,361)">
+      <circle r="86" fill="#8a5a34"/><circle r="86" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="4"/>
+      <circle r="40" fill="url(#strands)"/><circle r="40" fill="none" stroke="#7a4a16" stroke-width="3"/>
+      <ellipse cx="-26" cy="-30" rx="34" ry="20" fill="#fff" opacity=".15"/>
+    </g>
+    <!-- bottom-right -->
+    <g transform="translate(874,539)">
+      <circle r="86" fill="#2f9e54"/><circle r="86" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="4"/>
+      <circle r="40" fill="url(#strands)"/><circle r="40" fill="none" stroke="#7a4a16" stroke-width="3"/>
+      <ellipse cx="-26" cy="-30" rx="34" ry="20" fill="#fff" opacity=".15"/>
+    </g>
+    <!-- bottom -->
+    <g transform="translate(720,628)">
+      <circle r="86" fill="#1c1c22"/><circle r="86" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="4"/>
+      <circle r="40" fill="url(#strands)"/><circle r="40" fill="none" stroke="#7a4a16" stroke-width="3"/>
+      <ellipse cx="-26" cy="-30" rx="34" ry="20" fill="#fff" opacity=".12"/>
+    </g>
+    <!-- bottom-left -->
+    <g transform="translate(566,539)">
+      <circle r="86" fill="#d23b3b"/><circle r="86" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="4"/>
+      <circle r="40" fill="url(#strands)"/><circle r="40" fill="none" stroke="#7a4a16" stroke-width="3"/>
+      <ellipse cx="-26" cy="-30" rx="34" ry="20" fill="#fff" opacity=".15"/>
+    </g>
+    <!-- top-left -->
+    <g transform="translate(566,361)">
+      <circle r="86" fill="#c9ccd2"/><circle r="86" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="4"/>
+      <circle r="40" fill="url(#strands)"/><circle r="40" fill="none" stroke="#7a4a16" stroke-width="3"/>
+      <ellipse cx="-26" cy="-30" rx="34" ry="20" fill="#fff" opacity=".22"/>
+    </g>
+  </g>
+
+  <!-- central copper core (the dive target) -->
+  <circle cx="720" cy="450" r="178" fill="url(#coreGlow)"/>
+  <circle cx="720" cy="450" r="116" fill="url(#strands)"/>
+  <circle cx="720" cy="450" r="116" fill="none" stroke="#6e3f12" stroke-width="6"/>
+  <circle cx="720" cy="450" r="116" fill="url(#hi)" opacity=".5"/>
+  <ellipse cx="686" cy="410" rx="44" ry="28" fill="#fff" opacity=".3"/>
+
+  <!-- vignette for text legibility -->
+  <rect width="1440" height="900" fill="url(#bg)" opacity="0" />
+  <linearGradient id="vtop" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#05070d" stop-opacity=".55"/>
+    <stop offset="22%" stop-color="#05070d" stop-opacity="0"/>
+    <stop offset="78%" stop-color="#05070d" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#05070d" stop-opacity=".65"/>
+  </linearGradient>
+  <rect width="1440" height="900" fill="url(#vtop)"/>
+</svg>

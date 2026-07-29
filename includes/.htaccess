@@ -1,0 +1,2 @@
+# PHP includes — only ever loaded through the pages, never directly
+Require all denied

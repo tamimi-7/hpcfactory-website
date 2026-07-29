@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------
+# High Pressure Cables Factory — server hardening
+# ---------------------------------------------------------------
+
+# Never list directory contents
+Options -Indexes
+
+# Block direct access to logs, docs and dotfiles anywhere on the site
+<FilesMatch "\.(log|md|gitignore|htaccess)$">
+    Require all denied
+</FilesMatch>
+
+# Sensible caching for static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg  "access plus 30 days"
+    ExpiresByType image/png   "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType video/mp4   "access plus 30 days"
+    ExpiresByType text/css    "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
