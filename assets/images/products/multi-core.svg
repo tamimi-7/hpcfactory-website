@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Multi-core flexible cables and cords — High Pressure Cables Factory">
+  <defs>
+    <linearGradient id="sheath" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9aa3ab"/><stop offset=".18" stop-color="#d6dde3"/>
+      <stop offset=".38" stop-color="#ffffff"/><stop offset=".62" stop-color="#d6dde3"/>
+      <stop offset="1" stop-color="#8b949c"/>
+    </linearGradient>
+    <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8c4a1e"/><stop offset=".35" stop-color="#d98b45"/>
+      <stop offset=".55" stop-color="#f6c48a"/><stop offset="1" stop-color="#7d3f18"/>
+    </linearGradient>
+    <linearGradient id="cBrown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2a17"/><stop offset=".4" stop-color="#8b5a33"/><stop offset="1" stop-color="#3d2213"/>
+    </linearGradient>
+    <linearGradient id="cBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12457f"/><stop offset=".4" stop-color="#2f7fd0"/><stop offset="1" stop-color="#0e3968"/>
+    </linearGradient>
+    <linearGradient id="cBlack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131619"/><stop offset=".4" stop-color="#454c53"/><stop offset="1" stop-color="#0d0f11"/>
+    </linearGradient>
+    <linearGradient id="cGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b6b1e"/><stop offset=".4" stop-color="#57a83c"/><stop offset="1" stop-color="#245a19"/>
+    </linearGradient>
+    <g id="tip"><circle cx="0" cy="0" r="4.6" fill="url(#cu)"/>
+      <circle cx="-9" cy="-1" r="4.6" fill="url(#cu)"/><circle cx="9" cy="1" r="4.6" fill="url(#cu)"/>
+      <circle cx="-4" cy="-8" r="4.6" fill="url(#cu)"/><circle cx="5" cy="-8" r="4.6" fill="url(#cu)"/>
+      <circle cx="-5" cy="8" r="4.6" fill="url(#cu)"/><circle cx="5" cy="8" r="4.6" fill="url(#cu)"/>
+    </g>
+  </defs>
+
+  <!-- fanned-out cores emerging from the sheath -->
+  <g stroke-linecap="round" fill="none" stroke-width="26">
+    <path d="M392 196 C 452 196, 486 138, 556 128" stroke="url(#cBrown)"/>
+    <path d="M392 196 C 452 196, 486 176, 560 172" stroke="url(#cBlue)"/>
+    <path d="M392 196 C 452 196, 486 216, 560 222" stroke="url(#cGreen)"/>
+    <path d="M392 196 C 452 196, 486 254, 556 268" stroke="url(#cBlack)"/>
+  </g>
+  <g><g transform="translate(560,128)"><use href="#tip"/></g>
+     <g transform="translate(564,172)"><use href="#tip"/></g>
+     <g transform="translate(564,222)"><use href="#tip"/></g>
+     <g transform="translate(560,268)"><use href="#tip"/></g></g>
+
+  <!-- outer sheath -->
+  <rect x="34" y="152" width="372" height="88" rx="44" fill="url(#sheath)"/>
+  <rect x="360" y="152" width="46" height="88" fill="url(#sheath)"/>
+  <rect x="392" y="152" width="14" height="88" fill="#7b848c" opacity=".42"/>
+  <text x="212" y="203" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+        font-size="19" font-weight="700" fill="#16243a" letter-spacing=".9">HIGH PRESSURE CABLES FACTORY</text>
+
+  <text x="320" y="372" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+        font-size="17" font-weight="600" fill="#5b6b80" letter-spacing=".6">Multi-Core Flexible · 300/500 V · SASO IEC 60227-5</text>
+</svg>

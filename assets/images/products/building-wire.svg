@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Building wires stranded and flexible — High Pressure Cables Factory">
+  <defs>
+    <linearGradient id="rd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d0f14"/><stop offset=".20" stop-color="#d81f26"/>
+      <stop offset=".40" stop-color="#ff7a7e"/><stop offset=".62" stop-color="#d81f26"/>
+      <stop offset="1" stop-color="#790c11"/>
+    </linearGradient>
+    <linearGradient id="bk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#131619"/><stop offset=".20" stop-color="#33393f"/>
+      <stop offset=".40" stop-color="#697077"/><stop offset=".62" stop-color="#33393f"/>
+      <stop offset="1" stop-color="#0d0f11"/>
+    </linearGradient>
+    <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8c4a1e"/><stop offset=".35" stop-color="#d98b45"/>
+      <stop offset=".55" stop-color="#f6c48a"/><stop offset="1" stop-color="#7d3f18"/>
+    </linearGradient>
+    <!-- fine flexible strands (class 5) -->
+    <g id="fine">
+      <g fill="url(#cu)">
+        <circle cx="0" cy="0" r="3"/><circle cx="7" cy="1" r="3"/><circle cx="-7" cy="-1" r="3"/>
+        <circle cx="3" cy="-7" r="3"/><circle cx="-4" cy="-7" r="3"/><circle cx="3" cy="7" r="3"/>
+        <circle cx="-4" cy="7" r="3"/><circle cx="13" cy="-5" r="3"/><circle cx="-13" cy="5" r="3"/>
+        <circle cx="13" cy="6" r="3"/><circle cx="-13" cy="-6" r="3"/><circle cx="0" cy="13" r="3"/>
+        <circle cx="0" cy="-13" r="3"/><circle cx="9" cy="-12" r="3"/><circle cx="-9" cy="12" r="3"/>
+        <circle cx="-9" cy="-12" r="3"/><circle cx="9" cy="12" r="3"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- red wire -->
+  <g transform="translate(0,140)">
+    <rect x="26" y="-34" width="452" height="68" rx="11" fill="url(#rd)"/>
+    <g transform="translate(492,0)"><use href="#fine"/></g>
+    <text x="252" y="8" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+          font-size="22" font-weight="700" fill="#ffffff" letter-spacing="1.4">HIGH PRESSURE CABLES FACTORY</text>
+  </g>
+
+  <!-- black wire -->
+  <g transform="translate(0,262)">
+    <rect x="26" y="-34" width="452" height="68" rx="11" fill="url(#bk)"/>
+    <g transform="translate(492,0)"><use href="#fine"/></g>
+    <text x="252" y="8" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+          font-size="22" font-weight="700" fill="#ffffff" letter-spacing="1.4">HIGH PRESSURE CABLES FACTORY</text>
+  </g>
+
+  <text x="320" y="372" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+        font-size="17" font-weight="600" fill="#5b6b80" letter-spacing=".6">Building Wire · 450/750 V · Stranded &amp; Flexible</text>
+</svg>

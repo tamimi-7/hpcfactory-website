@@ -129,7 +129,7 @@ $CERTS = [
 $PRODUCTS = [
     'multi-core' => [
         'id'    => 'multi-core',
-        'image' => 'assets/images/cable-multicore.png',
+        'image' => 'assets/images/products/multi-core.svg',
         'name'  => ['en' => 'Multi-Core Flexible Cables & Cords', 'ar' => 'الكابلات والأسلاك المرنة متعددة النواة'],
         'tagline' => ['en' => '300/500 V — SASO IEC 60227-5', 'ar' => '300/500 فولت — SASO IEC 60227-5'],
         'short' => [
@@ -163,7 +163,7 @@ $PRODUCTS = [
 
     'twin-flat' => [
         'id'    => 'twin-flat',
-        'image' => 'assets/images/cable-flat.png',
+        'image' => 'assets/images/products/twin-flat.svg',
         'name'  => ['en' => 'Twin & 3-Core Flat Cable', 'ar' => 'الكابل المسطح المزدوج وثلاثي النواة'],
         'tagline' => ['en' => '300/500V — BS 6004', 'ar' => '300/500 فولت — BS 6004'],
         'short' => [
@@ -197,7 +197,7 @@ $PRODUCTS = [
 
     'building-wire' => [
         'id'    => 'building-wire',
-        'icon'  => 'wire',
+        'image' => 'assets/images/products/building-wire.svg',
         'name'  => ['en' => 'Building Wires — Stranded & Flexible', 'ar' => 'أسلاك المباني — مجدولة ومرنة'],
         'tagline' => ['en' => '450/750 V — SASO IEC 60227-3', 'ar' => '450/750 فولت — SASO IEC 60227-3'],
         'short' => [
@@ -229,7 +229,7 @@ $PRODUCTS = [
 
     'thhn-thwn' => [
         'id'    => 'thhn-thwn',
-        'icon'  => 'bolt',
+        'image' => 'assets/images/products/thhn-thwn.svg',
         'name'  => ['en' => 'THHN / THWN Nylon-Jacketed Wires', 'ar' => 'أسلاك THHN / THWN بغلاف النايلون'],
         'tagline' => ['en' => '600 V — up to 105°C', 'ar' => '600 فولت — حتى 105°م'],
         'short' => [
@@ -261,7 +261,7 @@ $PRODUCTS = [
 
     'bare-copper' => [
         'id'    => 'bare-copper',
-        'icon'  => 'copper',
+        'image' => 'assets/images/products/bare-copper.svg',
         'name'  => ['en' => 'Bare Copper Conductors', 'ar' => 'موصلات النحاس المكشوفة'],
         'tagline' => ['en' => 'Earthing & energy transmission', 'ar' => 'التأريض ونقل الطاقة'],
         'short' => [

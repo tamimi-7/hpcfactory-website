@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Bare copper conductor — High Pressure Cables Factory">
+  <defs>
+    <linearGradient id="rope" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7d3f18"/><stop offset=".18" stop-color="#b96a2c"/>
+      <stop offset=".38" stop-color="#f0b877"/><stop offset=".58" stop-color="#c1732f"/>
+      <stop offset="1" stop-color="#6e3514"/>
+    </linearGradient>
+    <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8c4a1e"/><stop offset=".35" stop-color="#d98b45"/>
+      <stop offset=".55" stop-color="#f6c48a"/><stop offset="1" stop-color="#7d3f18"/>
+    </linearGradient>
+    <linearGradient id="tagg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12325c"/><stop offset="1" stop-color="#0a2342"/>
+    </linearGradient>
+    <clipPath id="ropeClip"><rect x="40" y="140" width="420" height="96" rx="48"/></clipPath>
+  </defs>
+
+  <!-- stranded rope body -->
+  <rect x="40" y="140" width="420" height="96" rx="48" fill="url(#rope)"/>
+  <!-- lay of the strands: diagonal helix lines -->
+  <g clip-path="url(#ropeClip)" opacity=".55">
+    <g stroke="#5e2c10" stroke-width="3" fill="none">
+      <path d="M40 236 L110 140"/><path d="M80 236 L150 140"/><path d="M120 236 L190 140"/>
+      <path d="M160 236 L230 140"/><path d="M200 236 L270 140"/><path d="M240 236 L310 140"/>
+      <path d="M280 236 L350 140"/><path d="M320 236 L390 140"/><path d="M360 236 L430 140"/>
+      <path d="M400 236 L470 140"/><path d="M440 236 L510 140"/>
+    </g>
+    <g stroke="#ffd7a6" stroke-width="1.6" fill="none" opacity=".7">
+      <path d="M52 236 L122 140"/><path d="M92 236 L162 140"/><path d="M132 236 L202 140"/>
+      <path d="M172 236 L242 140"/><path d="M212 236 L282 140"/><path d="M252 236 L322 140"/>
+      <path d="M292 236 L362 140"/><path d="M332 236 L402 140"/><path d="M372 236 L442 140"/>
+      <path d="M412 236 L482 140"/>
+    </g>
+  </g>
+
+  <!-- cut end: bundle of strands -->
+  <g transform="translate(470,188)" fill="url(#cu)">
+    <circle cx="0" cy="0" r="9"/>
+    <circle cx="-18" cy="-2" r="9"/><circle cx="18" cy="2" r="9"/>
+    <circle cx="-9" cy="-17" r="9"/><circle cx="10" cy="-16" r="9"/>
+    <circle cx="-9" cy="17" r="9"/><circle cx="10" cy="17" r="9"/>
+    <circle cx="26" cy="-14" r="9"/><circle cx="-26" cy="14" r="9"/>
+    <circle cx="27" cy="18" r="9"/><circle cx="-27" cy="-16" r="9"/>
+  </g>
+
+  <!-- identification tag (bare copper carries no printing, so it is tagged) -->
+  <g transform="translate(320,300)">
+    <rect x="-190" y="-30" width="380" height="60" rx="12" fill="url(#tagg)"/>
+    <text x="0" y="7" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+          font-size="20" font-weight="700" fill="#ffffff" letter-spacing="1.2">HIGH PRESSURE CABLES FACTORY</text>
+  </g>
+
+  <text x="320" y="372" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+        font-size="17" font-weight="600" fill="#5b6b80" letter-spacing=".6">Bare Copper Conductor · BS EN 13602 · Class 2 &amp; 5</text>
+</svg>

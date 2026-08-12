@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Twin and 3-core flat cable — High Pressure Cables Factory">
+  <defs>
+    <linearGradient id="flat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b949c"/><stop offset=".10" stop-color="#c9d1d8"/>
+      <stop offset=".26" stop-color="#ffffff"/><stop offset=".44" stop-color="#dbe1e7"/>
+      <stop offset=".52" stop-color="#b9c2ca"/><stop offset=".62" stop-color="#eef2f5"/>
+      <stop offset=".80" stop-color="#cdd5dc"/><stop offset="1" stop-color="#7f888f"/>
+    </linearGradient>
+    <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8c4a1e"/><stop offset=".35" stop-color="#d98b45"/>
+      <stop offset=".55" stop-color="#f6c48a"/><stop offset="1" stop-color="#7d3f18"/>
+    </linearGradient>
+    <linearGradient id="iBrown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a2a17"/><stop offset=".4" stop-color="#8b5a33"/><stop offset="1" stop-color="#3d2213"/>
+    </linearGradient>
+    <linearGradient id="iBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12457f"/><stop offset=".4" stop-color="#2f7fd0"/><stop offset="1" stop-color="#0e3968"/>
+    </linearGradient>
+    <g id="tip2"><circle cx="0" cy="0" r="4.2" fill="url(#cu)"/>
+      <circle cx="-8.2" cy="-1" r="4.2" fill="url(#cu)"/><circle cx="8.2" cy="1" r="4.2" fill="url(#cu)"/>
+      <circle cx="-4" cy="-7.6" r="4.2" fill="url(#cu)"/><circle cx="4.6" cy="-7.6" r="4.2" fill="url(#cu)"/>
+      <circle cx="-4.6" cy="7.6" r="4.2" fill="url(#cu)"/><circle cx="4.6" cy="7.6" r="4.2" fill="url(#cu)"/>
+    </g>
+  </defs>
+
+  <!-- the two insulated cores, exiting the flat sheath -->
+  <rect x="392" y="157" width="154" height="30" fill="url(#iBrown)"/>
+  <rect x="392" y="213" width="154" height="30" fill="url(#iBlue)"/>
+  <g transform="translate(552,172)"><use href="#tip2"/></g>
+  <g transform="translate(552,228)"><use href="#tip2"/></g>
+
+  <!-- flat sheath: wide, shallow, with the twin-lobe waist -->
+  <rect x="46" y="156" width="360" height="88" rx="44" fill="url(#flat)"/>
+  <path d="M92 200 H392" stroke="#98a2aa" stroke-width="1.6" opacity=".75"/>
+  <!-- squared-off cut face -->
+  <rect x="374" y="156" width="32" height="88" fill="url(#flat)"/>
+  <rect x="392" y="156" width="14" height="88" fill="#79828a" opacity=".40"/>
+
+  <text x="228" y="194" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+        font-size="18" font-weight="700" fill="#16243a" letter-spacing=".9">HIGH PRESSURE CABLES FACTORY</text>
+  <text x="228" y="228" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+        font-size="14" font-weight="600" fill="#46586e" letter-spacing=".9">300/500 V  CU/PVC/PVC  FLAT  ·  KSA</text>
+
+  <text x="320" y="372" text-anchor="middle" font-family="Poppins,Segoe UI,Arial,sans-serif"
+        font-size="17" font-weight="600" fill="#5b6b80" letter-spacing=".6">Twin &amp; 3-Core Flat · 300/500 V · BS 6004</text>
+</svg>
