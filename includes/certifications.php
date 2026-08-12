@@ -24,7 +24,6 @@
           <a class="certcard__doc" href="<?= e($pdf) ?>" target="_blank" rel="noopener"
              aria-label="<?= e(t('cert_view')) ?>: <?= e($alt) ?>">
             <img src="<?= e($jpg) ?>" alt="<?= e($alt) ?>" loading="lazy" width="800" height="1131">
-            <span class="certcard__open"><?= icon('arrow', 'ic') ?></span>
           </a>
           <div class="certcard__body">
             <div class="certcard__head">
@@ -32,7 +31,6 @@
               <span class="certcard__state"><i></i><?= e(t('cert_valid')) ?></span>
             </div>
             <p class="certcard__name"><?= tf($c['name']) ?></p>
-            <p class="certcard__text"><?= e(tf($c['text'])) ?></p>
             <dl class="certcard__meta">
               <div>
                 <dt><?= e(t('cert_number')) ?></dt>
@@ -44,7 +42,7 @@
               </div>
             </dl>
             <a class="certcard__link" href="<?= e($pdf) ?>" target="_blank" rel="noopener">
-              <?= e(t('cert_view')) ?><?= icon('arrow', 'btn-ic') ?>
+              <?= e(t('cert_view')) ?><?= icon('arrow', 'certcard__arrow') ?>
             </a>
           </div>
         </article>
