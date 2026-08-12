@@ -115,12 +115,53 @@ $FEATURES = [
     ],
 ];
 
-/* Certifications / standards */
-$CERTS = [
-    ['code' => 'ISO 9001',  'name' => ['en' => 'Quality Management',         'ar' => 'إدارة الجودة']],
-    ['code' => 'SASO',      'name' => ['en' => 'Saudi Standards',            'ar' => 'المواصفات السعودية']],
-    ['code' => 'IEC 60228', 'name' => ['en' => 'International Conductors',    'ar' => 'موصلات عالمية']],
-    ['code' => 'BS 6004',   'name' => ['en' => 'British Standards',           'ar' => 'المواصفات البريطانية']],
+/* ----------------------------------------------------------------
+ * Management-system certifications actually held by the factory.
+ * Figures below are transcribed from the issued certificates.
+ * ---------------------------------------------------------------- */
+define('CERT_ISSUER',      'QFS Management Systems LLP');
+define('CERT_ACCREDITOR',  'Standards Council of Canada');
+
+$CERTIFICATES = [
+    [
+        'code'   => 'ISO 9001:2015',
+        'file'   => 'iso-9001',
+        'number' => 'SCC/INT/2606HR/29697',
+        'issued' => '25.06.2026',
+        'expiry' => '24.06.2029',
+        'name'   => ['en' => 'Quality Management System',            'ar' => 'نظام إدارة الجودة'],
+        'text'   => ['en' => 'Confirms our processes consistently deliver products that meet customer and regulatory requirements.',
+                     'ar' => 'يؤكد أن عملياتنا تُنتج باستمرار منتجات تلبي متطلبات العملاء والجهات التنظيمية.'],
+    ],
+    [
+        'code'   => 'ISO 14001:2015',
+        'file'   => 'iso-14001',
+        'number' => 'SCC/INT/2606HR/29698',
+        'issued' => '25.06.2026',
+        'expiry' => '24.06.2029',
+        'name'   => ['en' => 'Environmental Management System',      'ar' => 'نظام الإدارة البيئية'],
+        'text'   => ['en' => 'Confirms we manage and reduce the environmental impact of our manufacturing operations.',
+                     'ar' => 'يؤكد إدارتنا للأثر البيئي لعمليات التصنيع لدينا والحد منه.'],
+    ],
+    [
+        'code'   => 'ISO 45001:2018',
+        'file'   => 'iso-45001',
+        'number' => 'SCC/INT/2606HR/29699',
+        'issued' => '25.06.2026',
+        'expiry' => '24.06.2029',
+        'name'   => ['en' => 'Occupational Health &amp; Safety',         'ar' => 'الصحة والسلامة المهنية'],
+        'text'   => ['en' => 'Confirms a managed system for protecting the health and safety of everyone on site.',
+                     'ar' => 'يؤكد وجود نظام مُدار لحماية صحة وسلامة جميع العاملين في الموقع.'],
+    ],
+];
+
+/* Product standards our cables are manufactured to (not company certificates) */
+$STANDARDS = [
+    ['code' => 'SASO',         'name' => ['en' => 'Saudi Standards',         'ar' => 'المواصفات السعودية']],
+    ['code' => 'IEC 60228',    'name' => ['en' => 'Conductors',              'ar' => 'الموصلات']],
+    ['code' => 'IEC 60227',    'name' => ['en' => 'PVC Cables',              'ar' => 'كابلات PVC']],
+    ['code' => 'BS 6004',      'name' => ['en' => 'British Standards',       'ar' => 'المواصفات البريطانية']],
+    ['code' => 'BS EN 13602',  'name' => ['en' => 'Copper Conductors',       'ar' => 'موصلات النحاس']],
 ];
 
 /* ----------------------------------------------------------------

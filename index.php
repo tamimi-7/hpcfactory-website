@@ -197,24 +197,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ===================== CERTIFICATIONS ===================== -->
-<section class="section" id="certifications">
-  <div class="container">
-    <div class="sec-head sec-head--center reveal">
-      <span class="eyebrow"><?= e(t('certs_label')) ?></span>
-      <h2 class="sec-title"><?= e(t('certs_title')) ?></h2>
-      <p class="sec-sub"><?= e(t('certs_subtitle')) ?></p>
-    </div>
-    <div class="certs">
-      <?php $i = 1; foreach ($CERTS as $c): ?>
-        <div class="cert reveal" data-d="<?= $i ?>">
-          <div class="cert__badge"><span><?= e($c['code']) ?></span></div>
-          <h3><?= e($c['code']) ?></h3>
-          <p><?= e(tf($c['name'])) ?></p>
-        </div>
-      <?php $i++; endforeach; ?>
-    </div>
-  </div>
-</section>
+<?php require __DIR__ . '/includes/certifications.php'; ?>
 
 <!-- ===================== CTA BAND ===================== -->
 <section class="section section--tight">

@@ -76,7 +76,16 @@ $TRANSLATIONS = [
     /* certifications */
     'certs_label'       => 'Certifications & Standards',
     'certs_title'       => 'Certified Quality You Can Rely On',
-    'certs_subtitle'    => 'Our products comply with the highest local and international quality standards.',
+    'certs_subtitle'    => 'Our management systems are independently audited and certified to international standards.',
+    'cert_number'       => 'Certificate No.',
+    'cert_valid_until'  => 'Valid until',
+    'cert_valid'        => 'Valid',
+    'cert_view'         => 'View certificate',
+    'cert_issued_by'    => 'Issued by',
+    'cert_accredited'   => 'Accredited by',
+    'cert_scope'        => 'Certified scope',
+    'cert_scope_val'    => 'Manufacturing of copper and electrical cables',
+    'std_label'         => 'Our cables are manufactured to',
 
     /* factory video & gallery */
     'video_label'       => 'Inside the Factory',
@@ -191,7 +200,16 @@ $TRANSLATIONS = [
     /* certifications */
     'certs_label'       => 'الشهادات والمعايير',
     'certs_title'       => 'جودة معتمدة يمكنك الاعتماد عليها',
-    'certs_subtitle'    => 'منتجاتنا متوافقة مع أعلى معايير الجودة المحلية والدولية.',
+    'certs_subtitle'    => 'أنظمة الإدارة لدينا مُدقَّقة ومعتمدة من جهة مستقلة وفق المواصفات الدولية.',
+    'cert_number'       => 'رقم الشهادة',
+    'cert_valid_until'  => 'سارية حتى',
+    'cert_valid'        => 'سارية',
+    'cert_view'         => 'عرض الشهادة',
+    'cert_issued_by'    => 'جهة الإصدار',
+    'cert_accredited'   => 'الاعتماد من',
+    'cert_scope'        => 'نطاق الاعتماد',
+    'cert_scope_val'    => 'تصنيع النحاس والكابلات الكهربائية',
+    'std_label'         => 'كابلاتنا مُصنَّعة وفق',
 
     /* factory video & gallery */
     'video_label'       => 'جولة داخل المصنع',
