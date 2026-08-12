@@ -49,6 +49,6 @@
 
 <button class="to-top" id="toTop" aria-label="Back to top"><?= icon('chevron', 'to-top__ic') ?></button>
 
-<script src="assets/js/main.js"></script>
+<script src="<?= e(asset('assets/js/main.js')) ?>"></script>
 </body>
 </html>

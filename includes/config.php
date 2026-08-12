@@ -73,6 +73,18 @@ function url($path = '') {
     return $path === '' ? 'index.php' : $path;
 }
 
+/**
+ * Cache-busted asset URL.
+ * Static assets are sent with a long max-age, so a returning visitor would
+ * otherwise keep an old stylesheet for days after a deploy. Appending the
+ * file's modification time changes the URL whenever the file changes, which
+ * forces a fresh download while still allowing aggressive caching.
+ */
+function asset($path) {
+    $mtime = @filemtime(__DIR__ . '/../' . $path);
+    return $mtime ? $path . '?v=' . $mtime : $path;
+}
+
 /** Toggle-language link for the current page. */
 function lang_switch_url($to) {
     $path = strtok($_SERVER['REQUEST_URI'], '?');
