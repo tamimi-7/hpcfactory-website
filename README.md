@@ -83,14 +83,14 @@ contact.php        Contact page + form handler (POST → validate → log → ma
 includes/
   config.php         Contact constants, language detection, helpers, ALL site data
   lang.php           EN/AR interface strings
-  header.php         Top bar + nav + <head>
+  header.php         Top bar + glass nav + drop-down panels + mobile sheet + <head>
   footer.php         Footer
   certifications.php Shared certifications section (used by index + about)
   icons.php          Inline SVG icon helper — icon('name', 'css-class')
 
 assets/
-  css/style.css              Everything. Brand tokens at the top under :root
-  js/main.js                 Nav, scroll-reveal, counters, intro zoom, form
+  css/style.css              Everything. Brand + type tokens at the top under :root
+  js/main.js                 Menus, scroll-reveal, counters, intro zoom, form
   images/logo.jpg            The real company logo, used as-is
   images/favicon.png         Cropped from the logo artwork
   images/products/*.svg      Five branded product illustrations
@@ -109,7 +109,33 @@ Almost all content lives in **two files**:
 - `includes/lang.php` — every interface string, EN and AR
 
 Products and certificates are plain PHP arrays. Add an entry and it appears on
-the listing, the detail page and the footer automatically.
+the listing, the detail page, the footer **and the Products drop-down menu**
+automatically.
+
+### Navigation
+
+A slim translucent bar with Apple-style drop-down panels: **About** and
+**Products** open one shared sheet under the bar that animates its own height,
+so moving between the two morphs instead of collapsing and re-opening. Panel
+contents live in `header.php` (`$nav`, `$ABOUT_LINKS`, and `$PRODUCTS`), labels
+in `lang.php` under `menu_*`.
+
+- Opens on hover (110 ms intent delay), on click, and on keyboard focus.
+  Hover-open is gated behind `(hover:hover) and (pointer:fine)` and focus-open
+  behind `:focus-visible`, so a tap on a touchscreen laptop does not
+  open-then-toggle-shut.
+- Closes on Escape (focus returns to the trigger), scrim click, focus leaving
+  the header, or hovering a plain nav item.
+- Below 900 px the panels are `display:none` and a full-screen sheet takes over
+  — direction-agnostic, no left/right drawer logic.
+
+### Typography
+
+Inter (Latin) + IBM Plex Sans Arabic, both loaded from Google Fonts in
+`header.php`. Size, weight and tracking go through tokens on `:root`
+(`--w-head`, `--track-tight/-body/-label/-wide/-wider`, `--lh-body`) which
+`.lang-ar` overrides. **Never hard-code `letter-spacing` or `font-weight:800`** —
+use the tokens, or Arabic breaks (see below).
 
 ---
 
@@ -176,10 +202,30 @@ crops the image — which looks exactly like horizontal overflow but is not. To
 test a real narrow width, force it: inject
 `html,body{width:390px!important}` and check `document.body.scrollWidth`.
 
+**Arabic typography.** `letter-spacing` breaks the joins between Arabic
+letters — a tracked Arabic headline renders as disconnected characters. Every
+tracking value therefore goes through a `--track-*` token that `.lang-ar` sets
+to `0`. Same for weight: IBM Plex Sans Arabic stops at 700, so display headings
+use `font-weight:var(--w-head)` (800 Latin / 700 Arabic) rather than a literal.
+
 **RTL.** Arabic is a first-class layout, not a translation layer. Use logical
 properties (`inset-inline-start`, `margin-inline`, `text-align:start`) and test
-both directions — `?lang=ar` and `?lang=en`. The mobile drawer opens from the
-same side as its toggle: right in English, left in Arabic.
+both directions — `?lang=ar` and `?lang=en`.
+
+**Hiding things off-canvas breaks RTL.** The contact form's honeypot used
+`position:absolute;left:-9999px`. In LTR that overflows toward the inline start
+and is ignored; in **RTL it is scrollable overflow**, and it pushed
+`document.documentElement.scrollWidth` from 1265px to ~11000px on
+`contact.php?lang=ar`. `body{overflow-x:hidden}` masked it from users, but it
+broke screenshot/rendering tools outright. Use `.visually-hidden` (clip-based)
+for anything that must exist in the DOM without being seen. Quick check on any
+page: `document.documentElement.scrollWidth > document.documentElement.clientWidth`
+should be `false` in **both** languages.
+
+**`$p` in includes.** `header.php` and `footer.php` both loop over `$PRODUCTS`.
+They use `$np`/`$p` respectively — and `product.php` keeps its own `$p` alive
+across the header include, so the header's loop variable must NOT be `$p` or
+the detail page renders the wrong product.
 
 **`.gitignore`.** `/data/*.log` is ignored but `data/.htaccess` is tracked on
 purpose — that file is what keeps submitted messages private in production.

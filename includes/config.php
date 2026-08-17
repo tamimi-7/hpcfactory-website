@@ -97,8 +97,8 @@ function lang_switch_url($to) {
 
 /* Headline statistics (counters) */
 $STATS = [
-    ['value' => '100%', 'label' => ['en' => 'Saudi, IEC & British Standards', 'ar' => 'مطابقة للمواصفات السعودية والعالمية']],
-    ['value' => '5',    'label' => ['en' => 'Cable & Wire Product Families', 'ar' => 'عائلات منتجات للكابلات والأسلاك']],
+    ['value' => '100%', 'label' => ['en' => 'Saudi, IEC & British Standards', 'ar' => 'مطابقة للمواصفات السعودية والعالمية والبريطانية']],
+    ['value' => '5',    'label' => ['en' => 'Cable & Wire Product Families', 'ar' => 'مجموعات منتجات من الكابلات والأسلاك']],
     ['value' => 'ISO',  'label' => ['en' => 'Internationally Certified',     'ar' => 'معتمد دولياً']],
     ['value' => '24/7', 'label' => ['en' => 'Customer & Technical Support',  'ar' => 'دعم فني وخدمة عملاء']],
 ];
@@ -161,7 +161,7 @@ $CERTIFICATES = [
         'number' => 'SCC/INT/2606HR/29699',
         'issued' => '25.06.2026',
         'expiry' => '24.06.2029',
-        'name'   => ['en' => 'Occupational Health &amp; Safety',         'ar' => 'الصحة والسلامة المهنية'],
+        'name'   => ['en' => 'Occupational Health & Safety',         'ar' => 'الصحة والسلامة المهنية'],
         'text'   => ['en' => 'Confirms a managed system for protecting the health and safety of everyone on site.',
                      'ar' => 'يؤكد وجود نظام مُدار لحماية صحة وسلامة جميع العاملين في الموقع.'],
     ],
@@ -183,7 +183,7 @@ $PRODUCTS = [
     'multi-core' => [
         'id'    => 'multi-core',
         'image' => 'assets/images/products/multi-core.svg',
-        'name'  => ['en' => 'Multi-Core Flexible Cables & Cords', 'ar' => 'الكابلات والأسلاك المرنة متعددة النواة'],
+        'name'  => ['en' => 'Multi-Core Flexible Cables & Cords', 'ar' => 'الكابلات والأسلاك المرنة متعددة النوى'],
         'tagline' => ['en' => '300/500 V — SASO IEC 60227-5', 'ar' => '300/500 فولت — SASO IEC 60227-5'],
         'short' => [
             'en' => 'Flexible cables for house wiring and appliance flexible cords — 2 to 5 cores of Class 5 flexible copper, for homes, offices and household appliances.',
@@ -217,7 +217,7 @@ $PRODUCTS = [
     'twin-flat' => [
         'id'    => 'twin-flat',
         'image' => 'assets/images/products/twin-flat.svg',
-        'name'  => ['en' => 'Twin & 3-Core Flat Cable', 'ar' => 'الكابل المسطح المزدوج وثلاثي النواة'],
+        'name'  => ['en' => 'Twin & 3-Core Flat Cable', 'ar' => 'الكابل المسطح المزدوج وثلاثي النوى'],
         'tagline' => ['en' => '300/500V — BS 6004', 'ar' => '300/500 فولت — BS 6004'],
         'short' => [
             'en' => 'Flat cable for indoor and domestic applications, suitable for fixed installation in dry and damp locations — over walls, surface clipped or embedded in plaster.',
@@ -225,10 +225,10 @@ $PRODUCTS = [
         ],
         'description' => [
             'en' => 'A twin and 3-core flat cable designed for indoor or domestic applications and suitable for fixed installation in dry and damp locations. It can be laid over walls, surface clipped, embedded in plaster or installed over support brackets.',
-            'ar' => 'كابل مسطح مزدوج وثلاثي النواة مصمم للتطبيقات الداخلية والمنزلية ومناسب للتركيب الثابت في الأماكن الجافة والرطبة. يمكن تمديده على الجدران أو تثبيته على السطح أو دفنه في الجبس أو تركيبه على حوامل الدعم.',
+            'ar' => 'كابل مسطح مزدوج وثلاثي النوى مصمم للتطبيقات الداخلية والمنزلية ومناسب للتركيب الثابت في الأماكن الجافة والرطبة. يمكن تمديده على الجدران أو تثبيته على السطح أو دفنه في الجبس أو تركيبه على حوامل الدعم.',
         ],
         'highlights' => [
-            ['en' => 'Conductors: 2 or 3 cores, stranded Class 2 to IEC 60228.', 'ar' => 'الموصلات: 2 أو 3 نواة، مجدولة من الفئة 2 وفق IEC 60228.'],
+            ['en' => 'Conductors: 2 or 3 cores, stranded Class 2 to IEC 60228.', 'ar' => 'الموصلات: 2 أو 3 نوى، مجدولة من الفئة 2 وفق IEC 60228.'],
             ['en' => 'Insulation: PVC Type 1 around the conductor; cores laid parallel.', 'ar' => 'العزل: PVC نوع 1 حول الموصل؛ النوى ممدودة بشكل متوازٍ.'],
             ['en' => 'Outer sheath: polyvinyl chloride compound, PVC Type 6.', 'ar' => 'الغلاف الخارجي: مركب بولي فينيل كلوريد، PVC نوع 6.'],
             ['en' => 'Maximum conductor temperature 70°C; short circuit 160°C (5 s max).', 'ar' => 'أقصى درجة حرارة للموصل 70°م؛ دائرة القصر 160°م (5 ثوانٍ كحد أقصى).'],
@@ -315,7 +315,7 @@ $PRODUCTS = [
     'bare-copper' => [
         'id'    => 'bare-copper',
         'image' => 'assets/images/products/bare-copper.svg',
-        'name'  => ['en' => 'Bare Copper Conductors', 'ar' => 'موصلات النحاس المكشوفة'],
+        'name'  => ['en' => 'Bare Copper Conductors', 'ar' => 'موصلات نحاسية مكشوفة'],
         'tagline' => ['en' => 'Earthing & energy transmission', 'ar' => 'التأريض ونقل الطاقة'],
         'short' => [
             'en' => 'Uninsulated stranded copper conductors for energy transmission and earthing, with natural resistance to wet, humid and saline climates.',

@@ -6,12 +6,24 @@ $PAGE       = $PAGE       ?? 'home';
 $PAGE_TITLE = $PAGE_TITLE ?? (tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR]) . ' — ' . t('site_tagline'));
 $PAGE_DESC  = $PAGE_DESC  ?? t('footer_about');
 
+/* Primary navigation. Items carrying a 'panel' key open the drop-down sheet
+   below the bar (markup further down, behaviour in assets/js/main.js). */
 $nav = [
-    ['key' => 'home',     'label' => t('nav_home'),     'href' => 'index.php',          'active' => $PAGE === 'home'],
-    ['key' => 'about',    'label' => t('nav_about'),    'href' => 'about.php',          'active' => $PAGE === 'about'],
-    ['key' => 'products', 'label' => t('nav_products'), 'href' => 'products.php',       'active' => $PAGE === 'products'],
-    ['key' => 'certs',    'label' => t('nav_certs'),    'href' => 'index.php#certifications', 'active' => false],
-    ['key' => 'contact',  'label' => t('nav_contact'),  'href' => 'contact.php',        'active' => $PAGE === 'contact'],
+    ['key' => 'home',     'label' => t('nav_home'),     'href' => 'index.php',                'panel' => null,       'active' => $PAGE === 'home'],
+    ['key' => 'about',    'label' => t('nav_about'),    'href' => 'about.php',                'panel' => 'about',    'active' => $PAGE === 'about'],
+    ['key' => 'products', 'label' => t('nav_products'), 'href' => 'products.php',             'panel' => 'products', 'active' => $PAGE === 'products'],
+    ['key' => 'certs',    'label' => t('nav_certs'),    'href' => 'index.php#certifications', 'panel' => null,       'active' => false],
+    ['key' => 'contact',  'label' => t('nav_contact'),  'href' => 'contact.php',              'panel' => null,       'active' => $PAGE === 'contact'],
+];
+
+/* Contents of the "About" panel */
+$ABOUT_LINKS = [
+    ['href' => 'about.php',                'icon' => 'factory', 'title' => t('menu_about_story'),    'desc' => t('menu_about_story_d')],
+    ['href' => 'about.php#facility',       'icon' => 'wire',    'title' => t('menu_about_facility'), 'desc' => t('menu_about_facility_d')],
+    ['href' => 'index.php#factory-video',  'icon' => 'bolt',    'title' => t('menu_about_video'),    'desc' => t('menu_about_video_d')],
+    ['href' => 'about.php#vision',         'icon' => 'leaf',    'title' => t('menu_about_vision'),   'desc' => t('menu_about_vision_d')],
+    ['href' => 'about.php#why',            'icon' => 'shield',  'title' => t('menu_about_why'),      'desc' => t('menu_about_why_d')],
+    ['href' => 'about.php#certifications', 'icon' => 'badge',   'title' => t('menu_about_certs'),    'desc' => t('menu_about_certs_d')],
 ];
 ?>
 <!DOCTYPE html>
@@ -25,12 +37,12 @@ $nav = [
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
 </head>
 <body class="lang-<?= e($LANG) ?><?= !empty($BODY_CLASS) ? ' ' . e($BODY_CLASS) : '' ?>" data-dir="<?= e($DIR) ?>">
 
-<!-- ===== Top bar ===== -->
+<!-- ===== Top bar (scrolls away, leaving only the glass nav) ===== -->
 <div class="topbar">
     <div class="container topbar__inner">
         <div class="topbar__contact">
@@ -51,26 +63,151 @@ $nav = [
 
 <!-- ===== Header / Nav ===== -->
 <header class="header" id="header">
-    <div class="container header__inner">
-        <a class="brand" href="index.php" aria-label="<?= e(tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR])) ?>">
-            <img class="brand__logo" src="assets/images/logo.jpg" alt="<?= e(tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR])) ?>">
-        </a>
+    <div class="header__bar">
+        <div class="container header__grid">
+            <a class="brand" href="index.php" aria-label="<?= e(tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR])) ?>">
+                <img class="brand__logo" src="assets/images/logo.jpg" alt="<?= e(tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR])) ?>">
+            </a>
 
-        <nav class="nav" id="nav" aria-label="Main navigation">
-            <button class="nav__close" id="navClose" aria-label="Close menu"><?= icon('close') ?></button>
-            <ul class="nav__list">
-                <?php foreach ($nav as $item): ?>
-                    <li><a class="nav__link<?= $item['active'] ? ' is-active' : '' ?>" href="<?= e($item['href']) ?>"><?= e($item['label']) ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-            <a class="btn btn--primary nav__cta" href="contact.php"><?= e(t('get_a_quote')) ?><?= icon('arrow', 'btn-ic') ?></a>
-        </nav>
+            <nav class="nav" id="nav" aria-label="Main navigation">
+                <ul class="nav__list">
+                    <?php foreach ($nav as $item): ?>
+                        <li class="nav__item<?= $item['active'] ? ' is-active' : '' ?>">
+                            <?php if ($item['panel']): ?>
+                                <button type="button" class="nav__link nav__trigger" id="trigger-<?= e($item['panel']) ?>"
+                                        data-panel="<?= e($item['panel']) ?>"
+                                        aria-expanded="false" aria-controls="panel-<?= e($item['panel']) ?>">
+                                    <?= e($item['label']) ?><?= icon('chevron', 'nav__chev') ?>
+                                </button>
+                            <?php else: ?>
+                                <a class="nav__link" href="<?= e($item['href']) ?>"><?= e($item['label']) ?></a>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </nav>
 
-        <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-            <?= icon('menu') ?>
-        </button>
+            <div class="header__actions">
+                <a class="btn btn--primary btn--sm header__cta" href="contact.php"><?= e(t('get_a_quote')) ?></a>
+                <button class="navburger" id="navToggle" aria-expanded="false" aria-controls="navSheet"
+                        aria-label="<?= e(t('menu_open')) ?>"><span></span><span></span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Desktop drop-down sheet ===== -->
+    <div class="drop" id="drop">
+        <div class="drop__viewport" id="dropViewport">
+
+            <!-- About -->
+            <div class="drop__pane" id="panel-about" data-pane="about" role="region" aria-labelledby="trigger-about">
+                <div class="container drop__inner drop__inner--about">
+                    <div class="drop__main">
+                        <p class="drop__eyebrow"><?= e(t('nav_about')) ?></p>
+                        <div class="drop__grid drop__grid--about">
+                            <?php $i = 0; foreach ($ABOUT_LINKS as $l): $i++; ?>
+                                <a class="mlink" href="<?= e($l['href']) ?>" style="--i:<?= $i ?>">
+                                    <span class="mlink__ic"><?= icon($l['icon']) ?></span>
+                                    <span class="mlink__txt">
+                                        <b><?= e($l['title']) ?></b>
+                                        <small><?= e($l['desc']) ?></small>
+                                    </span>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <div class="drop__side" style="--i:7">
+                        <p class="drop__eyebrow"><?= e(t('menu_quick')) ?></p>
+                        <ul class="drop__links">
+                            <li><a href="products.php"><?= e(t('products_view_all')) ?><?= icon('arrow', 'drop__arrow') ?></a></li>
+                            <li><a href="index.php#certifications"><?= e(t('nav_certs')) ?><?= icon('arrow', 'drop__arrow') ?></a></li>
+                            <li><a href="contact.php"><?= e(t('get_a_quote')) ?><?= icon('arrow', 'drop__arrow') ?></a></li>
+                        </ul>
+                        <p class="drop__note"><?= e(t('menu_contact_note')) ?></p>
+                        <a class="drop__contact" href="tel:+<?= e(CONTACT_PHONE_INTL) ?>" dir="ltr"><?= icon('phone', 'ic') ?><?= e(CONTACT_PHONE) ?></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products -->
+            <div class="drop__pane" id="panel-products" data-pane="products" role="region" aria-labelledby="trigger-products">
+                <div class="container drop__inner">
+                    <div class="drop__main">
+                        <p class="drop__eyebrow"><?= e(t('nav_products')) ?></p>
+                        <div class="drop__grid drop__grid--products">
+                            <?php /* $np, not $p — product.php keeps its own $p alive across this include */ ?>
+                            <?php $i = 0; foreach ($PRODUCTS as $np): $i++; ?>
+                                <a class="pmini" href="product.php?id=<?= e($np['id']) ?>" style="--i:<?= $i ?>">
+                                    <span class="pmini__thumb"><img src="<?= e($np['image']) ?>" alt="" aria-hidden="true" loading="lazy"></span>
+                                    <span class="pmini__txt">
+                                        <b><?= e(tf($np['name'])) ?></b>
+                                        <small dir="auto"><?= e(tf($np['tagline'])) ?></small>
+                                    </span>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <div class="drop__side" style="--i:6">
+                        <p class="drop__eyebrow"><?= e(t('menu_quick')) ?></p>
+                        <ul class="drop__links">
+                            <li><a href="products.php"><?= e(t('products_view_all')) ?><?= icon('arrow', 'drop__arrow') ?></a></li>
+                            <li><a href="index.php#certifications"><?= e(t('certs_label')) ?><?= icon('arrow', 'drop__arrow') ?></a></li>
+                            <li><a href="contact.php"><?= e(t('get_a_quote')) ?><?= icon('arrow', 'drop__arrow') ?></a></li>
+                        </ul>
+                        <p class="drop__note"><?= e(t('menu_products_note')) ?></p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
     </div>
 </header>
-<div class="nav-overlay" id="navOverlay"></div>
+
+<!-- ===== Mobile sheet ===== -->
+<div class="navsheet" id="navSheet" aria-hidden="true">
+    <div class="navsheet__scroll">
+        <div class="container">
+            <ul class="navsheet__list">
+                <?php $i = 0; foreach ($nav as $item): $i++; ?>
+                    <li style="--i:<?= $i ?>">
+                        <a class="navsheet__link<?= $item['active'] ? ' is-active' : '' ?>" href="<?= e($item['href']) ?>">
+                            <?= e($item['label']) ?><?= icon('chevron', 'navsheet__chev') ?>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+
+            <div class="navsheet__group" style="--i:6">
+                <p class="navsheet__label"><?= e(t('nav_products')) ?></p>
+                <div class="navsheet__products">
+                    <?php foreach ($PRODUCTS as $np): ?>
+                        <a class="pmini" href="product.php?id=<?= e($np['id']) ?>">
+                            <span class="pmini__thumb"><img src="<?= e($np['image']) ?>" alt="" aria-hidden="true" loading="lazy"></span>
+                            <span class="pmini__txt">
+                                <b><?= e(tf($np['name'])) ?></b>
+                                <small dir="auto"><?= e(tf($np['tagline'])) ?></small>
+                            </span>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <div class="navsheet__group" style="--i:7">
+                <p class="navsheet__label"><?= e(t('footer_contact')) ?></p>
+                <a class="navsheet__contact" href="tel:+<?= e(CONTACT_PHONE_INTL) ?>" dir="ltr"><?= icon('phone', 'ic') ?><?= e(CONTACT_PHONE) ?></a>
+                <a class="navsheet__contact" href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= icon('mail', 'ic') ?><?= e(CONTACT_EMAIL) ?></a>
+            </div>
+
+            <div class="navsheet__foot" style="--i:8">
+                <a class="btn btn--primary btn--block" href="contact.php"><?= e(t('get_a_quote')) ?><?= icon('arrow', 'btn-ic') ?></a>
+                <a class="lang-toggle lang-toggle--sheet" href="<?= e(lang_switch_url($LANG === 'ar' ? 'en' : 'ar')) ?>">
+                    <?= icon('globe', 'ic') ?><span><?= e(t('lang_label')) ?></span>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="nav-scrim" id="navScrim"></div>
 
 <main id="main">

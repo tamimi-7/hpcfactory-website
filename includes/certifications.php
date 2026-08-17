@@ -30,7 +30,7 @@
               <h3 dir="ltr"><?= e($c['code']) ?></h3>
               <span class="certcard__state"><i></i><?= e(t('cert_valid')) ?></span>
             </div>
-            <p class="certcard__name"><?= tf($c['name']) ?></p>
+            <p class="certcard__name"><?= e(tf($c['name'])) ?></p>
             <dl class="certcard__meta">
               <div>
                 <dt><?= e(t('cert_number')) ?></dt>

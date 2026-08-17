@@ -40,13 +40,13 @@ require __DIR__ . '/includes/header.php';
       <div class="media-frame media-frame--photo">
         <img src="assets/images/facility/wire-drawing-line.jpg" alt="<?= e(tf(['en' => 'Wire drawing line inside the factory', 'ar' => 'خط سحب الأسلاك داخل المصنع'])) ?>">
       </div>
-      <div class="split__badge"><b>KSA</b><span><?= e(tf(['en' => 'Made in Riyadh', 'ar' => 'صناعة الرياض'])) ?></span></div>
+      <div class="split__badge"><b>KSA</b><span><?= e(tf(['en' => 'Made in Riyadh', 'ar' => 'صُنع في الرياض'])) ?></span></div>
     </div>
   </div>
 </section>
 
 <!-- ===================== FACILITY GALLERY ===================== -->
-<section class="section section--tight">
+<section class="section section--tight" id="facility">
   <div class="container">
     <div class="sec-head sec-head--center reveal">
       <span class="eyebrow"><?= e(t('gallery_label')) ?></span>
@@ -75,7 +75,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ===================== VISION / MISSION ===================== -->
-<section class="section section--soft">
+<section class="section section--soft" id="vision">
   <div class="container">
     <div class="sec-head sec-head--center reveal">
       <span class="eyebrow"><?= e(tf(['en' => 'Vision & Mission', 'ar' => 'الرؤية والرسالة'])) ?></span>
@@ -97,7 +97,7 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- ===================== WHY US ===================== -->
-<section class="section">
+<section class="section" id="why">
   <div class="container">
     <div class="sec-head sec-head--center reveal">
       <span class="eyebrow"><?= e(t('why_label')) ?></span>

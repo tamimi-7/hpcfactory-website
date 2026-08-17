@@ -25,6 +25,25 @@ $TRANSLATIONS = [
     'nav_certs'         => 'Certifications',
     'nav_contact'       => 'Contact Us',
 
+    /* menu panels (header dropdowns + mobile sheet) */
+    'menu_open'             => 'Menu',
+    'menu_close'            => 'Close menu',
+    'menu_quick'            => 'Quick Links',
+    'menu_products_note'    => 'Five product families, all manufactured to Saudi, IEC and British standards.',
+    'menu_about_story'      => 'The Factory',
+    'menu_about_story_d'    => 'Who we are and how we build',
+    'menu_about_facility'   => 'Our Facility',
+    'menu_about_facility_d' => 'Machinery and production lines',
+    'menu_about_video'      => 'Factory Tour',
+    'menu_about_video_d'    => 'Watch the production lines',
+    'menu_about_vision'     => 'Vision & Mission',
+    'menu_about_vision_d'   => 'What drives us forward',
+    'menu_about_why'        => 'Why Choose Us',
+    'menu_about_why_d'      => 'Quality, standards and trust',
+    'menu_about_certs'      => 'Certifications',
+    'menu_about_certs_d'    => 'ISO 9001 · 14001 · 45001',
+    'menu_contact_note'     => 'Sales & technical support',
+
     /* top bar */
     'top_call'          => 'Call us',
     'top_email'         => 'Email',
@@ -44,7 +63,7 @@ $TRANSLATIONS = [
     /* vision / mission */
     'vision_label'      => 'Our Vision for the Future',
     'vision_text'       => 'To be one of the pioneers in the field of electrical wires and cables manufacturing in the local and global market, and to support the realization of Vision 2030 by offering a wide range of high-quality and durable electrical wires and cables that provide the requirements for the development of Saudi Arabia\'s infrastructure and the implementation of innovative projects that contribute to supporting the Saudi economy and achieving prosperity and sustainable growth.',
-    'mission_label'     => 'Our Mission & Message',
+    'mission_label'     => 'Our Mission',
     'mission_text'      => 'To elevate the electrical wires and cables industry by providing products of exceptional quality that meet the needs of local and international markets, and to be a positive role model in the field — not only through innovation and excellence in our products, but also through our positive impact on new investors in the industry, encouraging them to continuously develop and provide products that comply with the highest quality standards.',
 
     /* about page */
@@ -127,7 +146,7 @@ $TRANSLATIONS = [
     'footer_links'      => 'Quick Links',
     'footer_products'   => 'Our Products',
     'footer_contact'    => 'Contact',
-    'footer_made'       => 'Designed &amp; built for High Pressure Cables Factory Co.',
+    'footer_made'       => 'Designed & built for High Pressure Cables Factory Co.',
 ],
 
 'ar' => [
@@ -149,6 +168,25 @@ $TRANSLATIONS = [
     'nav_certs'         => 'الشهادات',
     'nav_contact'       => 'اتصل بنا',
 
+    /* menu panels (header dropdowns + mobile sheet) */
+    'menu_open'             => 'القائمة',
+    'menu_close'            => 'إغلاق القائمة',
+    'menu_quick'            => 'روابط سريعة',
+    'menu_products_note'    => 'خمس عائلات منتجات، جميعها مصنّعة وفق المواصفات السعودية والعالمية والبريطانية.',
+    'menu_about_story'      => 'عن المصنع',
+    'menu_about_story_d'    => 'من نحن وكيف نصنع',
+    'menu_about_facility'   => 'منشأتنا',
+    'menu_about_facility_d' => 'الآلات وخطوط الإنتاج',
+    'menu_about_video'      => 'جولة في المصنع',
+    'menu_about_video_d'    => 'شاهد خطوط الإنتاج',
+    'menu_about_vision'     => 'الرؤية والرسالة',
+    'menu_about_vision_d'   => 'ما الذي يقودنا',
+    'menu_about_why'        => 'لماذا تختارنا',
+    'menu_about_why_d'      => 'الجودة والمعايير والثقة',
+    'menu_about_certs'      => 'الشهادات',
+    'menu_about_certs_d'    => 'أيزو 9001 · 14001 · 45001',
+    'menu_contact_note'     => 'المبيعات والدعم الفني',
+
     /* top bar */
     'top_call'          => 'اتصل بنا',
     'top_email'         => 'البريد',
@@ -168,18 +206,18 @@ $TRANSLATIONS = [
     /* vision / mission */
     'vision_label'      => 'رؤيتنا للمستقبل',
     'vision_text'       => 'أن نكون من الرواد في مجال تصنيع الأسلاك والكابلات الكهربائية في السوق المحلي والعالمي، وأن ندعم تحقيق رؤية 2030 من خلال تقديم مجموعة واسعة من الأسلاك والكابلات الكهربائية عالية الجودة والمتينة التي تلبي متطلبات تطوير البنية التحتية للمملكة العربية السعودية وتنفيذ المشاريع المبتكرة التي تسهم في دعم الاقتصاد السعودي وتحقيق الازدهار والنمو المستدام.',
-    'mission_label'     => 'رسالتنا ومهمتنا',
+    'mission_label'     => 'رسالتنا',
     'mission_text'      => 'الارتقاء بصناعة الأسلاك والكابلات الكهربائية من خلال تقديم منتجات ذات جودة استثنائية تلبي احتياجات الأسواق المحلية والدولية، وأن نكون نموذجاً إيجابياً يُحتذى به في هذا المجال — ليس فقط من خلال الابتكار والتميز في منتجاتنا، بل أيضاً من خلال تأثيرنا الإيجابي على المستثمرين الجدد في الصناعة، وتشجيعهم على التطوير المستمر وتقديم منتجات تتوافق مع أعلى معايير الجودة.',
 
     /* about page */
     'about_label'       => 'من نحن',
     'about_title'       => 'مُصنِّع كابلات سعودي موثوق',
     'about_p1'          => 'تأسس مصنع كابلات الضغط العالي في الرياض بالمملكة العربية السعودية لتزويد السوق السعودي والأسواق المجاورة بكابلات وأسلاك عالية الجودة مطابقة للمواصفات السعودية والعالمية (IEC) والبريطانية.',
-    'about_p2'          => 'يُعد المصنع من أهم المصنّعين في المملكة العربية السعودية للكابلات والأسلاك الموثوقة والآمنة المستخدمة في نقل وتوزيع الطاقة الكهربائية، حيث يصنّع مجموعة واسعة من المنتجات التي تلبي جميع الاحتياجات باستخدام أحدث المعدات، ويتم تزويده باستمرار بأحدث وسائل الإنتاج — بما في ذلك الآلات ومتطلبات الإنتاج ومعدات الاختبار والقياس — إلى جانب نظام لنقل المعلومات يضمن للعملاء مرونة كاملة في التعامل مع منتجاتنا.',
+    'about_p2'          => 'يُعد المصنع من أهم المصنّعين في المملكة العربية السعودية للكابلات والأسلاك الموثوقة والآمنة المستخدمة في نقل وتوزيع الطاقة الكهربائية، حيث يصنّع مجموعة واسعة من المنتجات التي تلبي جميع الاحتياجات باستخدام أحدث المعدات، ويتم تزويده باستمرار بأحدث وسائل الإنتاج — بما في ذلك الآلات ومتطلبات الإنتاج ومعدات الاختبار والقياس — إلى جانب نظام معلومات يضمن للعملاء مرونة كاملة في التعامل مع منتجاتنا.',
 
     /* features */
     'why_label'         => 'لماذا تختارنا',
-    'why_title'         => 'نبني على الجودة والمعايير والثقة',
+    'why_title'         => 'أساسنا الجودة والمعايير والثقة',
     'why_subtitle'      => 'كل ما نصنّعه مُصمَّم من أجل السلامة والمتانة والتوافق الكامل مع المواصفات العالمية.',
 
     /* products */
@@ -199,7 +237,7 @@ $TRANSLATIONS = [
 
     /* certifications */
     'certs_label'       => 'الشهادات والمعايير',
-    'certs_title'       => 'جودة معتمدة يمكنك الاعتماد عليها',
+    'certs_title'       => 'جودة موثّقة يمكنك الاعتماد عليها',
     'certs_subtitle'    => 'أنظمة الإدارة لدينا مُدقَّقة ومعتمدة من جهة مستقلة وفق المواصفات الدولية.',
     'cert_number'       => 'رقم الشهادة',
     'cert_valid_until'  => 'سارية حتى',
@@ -213,7 +251,7 @@ $TRANSLATIONS = [
 
     /* factory video & gallery */
     'video_label'       => 'جولة داخل المصنع',
-    'video_title'       => 'شاهد خطوط الإنتاج لدينا',
+    'video_title'       => 'جولة في خطوط الإنتاج لدينا',
     'video_subtitle'    => 'نظرة داخل منشأتنا في الرياض — من سحب أسلاك النحاس إلى الجدل والعزل والاختبار.',
     'video_caption'     => 'مصنع كابلات الضغط العالي — الرياض، المملكة العربية السعودية',
     'gallery_label'     => 'منشأتنا',

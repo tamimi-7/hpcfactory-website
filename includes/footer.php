@@ -42,7 +42,7 @@
     <div class="footer__bar">
         <div class="container footer__bar-inner">
             <p>&copy; <?= date('Y') ?> <?= e(tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR])) ?> <?= e(t('all_rights')) ?></p>
-            <p class="footer__made"><?= t('footer_made') ?></p>
+            <p class="footer__made"><?= e(t('footer_made')) ?></p>
         </div>
     </div>
 </footer>

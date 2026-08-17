@@ -7,32 +7,153 @@
   const $  = (s, c) => (c || document).querySelector(s);
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
 
-  /* ---------- Mobile navigation ---------- */
-  const nav     = $('#nav');
-  const toggle  = $('#navToggle');
-  const closeBt = $('#navClose');
-  const overlay = $('#navOverlay');
+  const header   = $('#header');
+  const drop     = $('#drop');
+  const scrim    = $('#navScrim');
+  const sheet    = $('#navSheet');
+  const burger   = $('#navToggle');
+  const triggers = $$('.nav__trigger');
+  const panes    = $$('.drop__pane');
 
-  function openNav() {
-    nav.classList.add('is-open');
-    overlay.classList.add('is-open');
-    toggle.setAttribute('aria-expanded', 'true');
+  const isDesktop = () => window.matchMedia('(min-width:901px)').matches;
+  // a touchscreen laptop is "desktop" width but must not open menus on hover,
+  // or the tap that follows would immediately toggle them shut again
+  const canHover = () => window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* ---------- Header drop-down panels ----------------------------
+     One shared sheet under the bar. Only one pane is visible at a time and
+     the sheet animates its own height between them, so switching from one
+     menu to another morphs instead of collapsing and re-opening.          */
+  let openKey = null;
+  let hoverTimer = null;
+
+  const paneFor = key => panes.filter(p => p.dataset.pane === key)[0];
+
+  function openPanel(key) {
+    const pane = paneFor(key);
+    if (!pane || !drop) return;
+    openKey = key;
+    panes.forEach(p => p.classList.toggle('is-active', p === pane));
+    triggers.forEach(t => {
+      const on = t.dataset.panel === key;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+    drop.classList.add('is-open');
+    header.classList.add('is-open');
+    scrim && scrim.classList.add('is-on');
+    drop.style.height = pane.offsetHeight + 'px';
+  }
+
+  function closePanel() {
+    if (openKey === null || !drop) return;
+    openKey = null;
+    drop.style.height = '0px';
+    drop.classList.remove('is-open');
+    header.classList.remove('is-open');
+    scrim && scrim.classList.remove('is-on');
+    panes.forEach(p => p.classList.remove('is-active'));
+    triggers.forEach(t => {
+      t.classList.remove('is-on');
+      t.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  if (drop && header) {
+    triggers.forEach(t => {
+      const key = t.dataset.panel;
+      t.addEventListener('click', () => {
+        if (!isDesktop()) return;
+        openKey === key ? closePanel() : openPanel(key);
+      });
+      // hover intent: a short delay before the first panel, instant when
+      // moving between items while a panel is already open
+      t.addEventListener('mouseenter', () => {
+        if (!isDesktop() || !canHover()) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(() => openPanel(key), openKey ? 0 : 110);
+      });
+      // :focus-visible → keyboard focus only, so a tap doesn't open-then-toggle
+      t.addEventListener('focus', () => {
+        if (isDesktop() && t.matches(':focus-visible')) openPanel(key);
+      });
+    });
+
+    // hovering a plain nav item dismisses whatever is open
+    $$('.nav__link').forEach(a => {
+      if (a.classList.contains('nav__trigger')) return;
+      a.addEventListener('mouseenter', () => {
+        if (isDesktop() && canHover() && openKey) { clearTimeout(hoverTimer); closePanel(); }
+      });
+    });
+
+    header.addEventListener('mouseenter', () => clearTimeout(hoverTimer));
+    header.addEventListener('mouseleave', () => {
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(closePanel, 180);
+    });
+    header.addEventListener('focusout', e => {
+      if (openKey && !header.contains(e.relatedTarget)) closePanel();
+    });
+    $$('a', drop).forEach(a => a.addEventListener('click', closePanel));
+  }
+
+  /* ---------- Mobile sheet ---------- */
+  function openSheet() {
+    if (!sheet) return;
+    // sit exactly under the bar, wherever it currently is
+    sheet.style.top = Math.max(0, header.getBoundingClientRect().bottom) + 'px';
+    sheet.classList.add('is-open');
+    sheet.setAttribute('aria-hidden', 'false');
+    burger.classList.add('is-on');
+    burger.setAttribute('aria-expanded', 'true');
+    scrim && scrim.classList.add('is-on');
     document.body.style.overflow = 'hidden';
   }
-  function closeNav() {
-    nav.classList.remove('is-open');
-    overlay.classList.remove('is-open');
-    toggle.setAttribute('aria-expanded', 'false');
+
+  function closeSheet() {
+    if (!sheet || !sheet.classList.contains('is-open')) return;
+    sheet.classList.remove('is-open');
+    sheet.setAttribute('aria-hidden', 'true');
+    burger.classList.remove('is-on');
+    burger.setAttribute('aria-expanded', 'false');
+    scrim && scrim.classList.remove('is-on');
     document.body.style.overflow = '';
   }
-  toggle  && toggle.addEventListener('click', openNav);
-  closeBt && closeBt.addEventListener('click', closeNav);
-  overlay && overlay.addEventListener('click', closeNav);
-  $$('.nav__link, .nav__cta', nav).forEach(a => a.addEventListener('click', closeNav));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
 
-  /* ---------- Sticky header shadow ---------- */
-  const header = $('#header');
+  burger && burger.addEventListener('click', () => {
+    sheet.classList.contains('is-open') ? closeSheet() : openSheet();
+  });
+  sheet && $$('a', sheet).forEach(a => a.addEventListener('click', closeSheet));
+
+  scrim && scrim.addEventListener('click', () => { closePanel(); closeSheet(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (openKey) {
+      const back = $('#trigger-' + openKey);
+      closePanel();
+      back && back.focus();
+    }
+    closeSheet();
+  });
+
+  window.addEventListener('resize', () => {
+    if (!isDesktop()) {
+      closePanel();
+      if (sheet && sheet.classList.contains('is-open')) {
+        sheet.style.top = Math.max(0, header.getBoundingClientRect().bottom) + 'px';
+      }
+      return;
+    }
+    closeSheet();
+    if (openKey) {
+      const pane = paneFor(openKey);
+      if (pane) drop.style.height = pane.offsetHeight + 'px';
+    }
+  });
+
+  /* ---------- Sticky header state ---------- */
   const onScroll = () => {
     const y = window.scrollY || window.pageYOffset;
     header && header.classList.toggle('is-scrolled', y > 8);
@@ -134,7 +255,8 @@
     if (!target) return;
     link.addEventListener('click', e => {
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 92;
+      const offset = (header ? header.offsetHeight : 78) + 16;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     });
   });

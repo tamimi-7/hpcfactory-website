@@ -20,7 +20,7 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="intro__cue" aria-hidden="true">
       <span class="intro__mouse"></span>
-      <span><?= e(tf(['en' => 'Scroll', 'ar' => 'اسحب للأسفل'])) ?></span>
+      <span><?= e(tf(['en' => 'Scroll', 'ar' => 'مرّر للأسفل'])) ?></span>
     </div>
   </div>
 </section>

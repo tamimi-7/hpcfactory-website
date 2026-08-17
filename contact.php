@@ -130,8 +130,11 @@ require __DIR__ . '/includes/header.php';
           <label for="message"><?= e(t('form_message')) ?> <span class="req">*</span></label>
           <textarea id="message" name="message" required placeholder="<?= e(t('form_message')) ?>"><?= e($old['message']) ?></textarea>
         </div>
-        <!-- honeypot (hidden from users) -->
-        <div style="position:absolute;left:-9999px" aria-hidden="true">
+        <!-- Honeypot (hidden from users).
+             NOT left:-9999px — in RTL that sits 9999px past the inline start and
+             inflates the root scroll width to ~11000px. Clip-based hiding costs
+             no layout in either direction. -->
+        <div class="visually-hidden" aria-hidden="true">
           <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
         <button type="submit" class="btn btn--primary btn--lg btn--block"><?= e(t('form_send')) ?><?= icon('send', 'btn-ic') ?></button>
