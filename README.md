@@ -84,18 +84,24 @@ includes/
   config.php         Contact constants, language detection, helpers, ALL site data
   lang.php           EN/AR interface strings
   header.php         Top bar + glass nav + drop-down panels + mobile sheet + <head>
+  page-hero.php      Shared inner-page hero band (about / products / contact)
   footer.php         Footer
   certifications.php Shared certifications section (used by index + about)
   icons.php          Inline SVG icon helper — icon('name', 'css-class')
 
 assets/
-  css/style.css              Everything. Brand + type tokens at the top under :root
+  css/style.css              Everything. @font-face, brand + type tokens at the top
   js/main.js                 Menus, scroll-reveal, counters, intro zoom, form
+  fonts/*.woff2              Self-hosted Inter + IBM Plex Sans Arabic (6 files)
   images/logo.jpg            The real company logo, used as-is
   images/favicon.png         Cropped from the logo artwork
+  images/share.jpg           1200x630 social preview card (English)
+  images/share-ar.jpg        1200x630 social preview card (Arabic)
   images/products/*.svg      Five branded product illustrations
   images/facility/*.jpg      Eight real factory photos
+  images/facility/*-<w>w.*   Generated WebP + JPEG variants (see "Images" below)
   certificates/*.jpg + .pdf  The three ISO certificates
+  certificates/*-<w>w.*      Generated thumbnail variants
   media/factory.mp4          Factory tour video (~10 MB)
 
 data/messages.log            Contact submissions — gitignored, NOT public
@@ -129,10 +135,67 @@ in `lang.php` under `menu_*`.
 - Below 900 px the panels are `display:none` and a full-screen sheet takes over
   — direction-agnostic, no left/right drawer logic.
 
+### Inner-page hero
+
+`about.php`, `products.php` and `contact.php` all set four variables and require
+`includes/page-hero.php`:
+
+```php
+$HERO_EYEBROW = t('about_label');
+$HERO_TITLE   = t('about_title');
+$HERO_TEXT    = t('who_text');
+$HERO_CRUMB   = t('nav_about');
+require __DIR__ . '/includes/page-hero.php';
+```
+
+The band is a two-column grid: text on one side, a panel of the four `$STATS`
+facts on the other. The text alone left the opposite half of the band empty,
+which read as an unfinished page — obvious in Arabic, where the text hugs the
+right edge. Below 900px the panel stacks under the text.
+
+### Images
+
+Photos go through `photo()` in `config.php`, which emits a `<picture>` with a
+WebP `<source>` and a JPEG `<img>` fallback:
+
+```php
+<?= photo('assets/images/facility/wire-spools.jpg', 'alt text',
+      ['sizes' => '(max-width:900px) 46vw, 380px']) ?>
+```
+
+Variants live next to the original as `<name>-<width>w.webp` / `.jpg`
+(480/960/1440 for photos, 160/320 for certificate thumbnails). **The `w` in the
+suffix is load-bearing** — a bare `-320` would also match real filenames that
+end in digits, like `iso-9001.jpg`.
+
+Adding a photo without generating variants is safe: `photo()` checks for each
+file and falls back to a plain `<img>` on the original. It just won't be
+optimised. There is no encoder on the dev machine — the variants were produced
+by the browser's own libwebp through `canvas.toBlob`, driven by a throwaway
+Node script. Re-run that, or use any tool that writes the same filenames.
+
+`picture{display:contents}` in the stylesheet keeps the wrapper out of the box
+tree, so rules written against the `<img>` still resolve against the real
+parent. Remove it and every `width:100%` / `object-fit` photo breaks.
+
+### Social preview
+
+`header.php` emits `og:` and `twitter:` tags plus `canonical` and `hreflang`.
+`og:image` is per-language (`share.jpg` / `share-ar.jpg`, both 1200x630).
+Absolute URLs come from `SITE_URL` in `config.php`, deliberately hard-coded
+rather than read from `HTTP_HOST` so a spoofed Host header cannot repoint them.
+After changing a share image, re-scrape it in the Facebook and LinkedIn post
+inspectors — both cache aggressively.
+
 ### Typography
 
-Inter (Latin) + IBM Plex Sans Arabic, both loaded from Google Fonts in
-`header.php`. Size, weight and tracking go through tokens on `:root`
+Inter (Latin) + IBM Plex Sans Arabic, **self-hosted** from `assets/fonts/` via
+`@font-face` at the top of `style.css` — no connection to Google. Inter ships as
+one variable file per subset (400–800 in a single download); IBM Plex Sans
+Arabic has no variable build, so it is one file per weight, arabic subset only,
+and Latin inside Arabic pages falls through to Inter. `header.php` preloads only
+what the current language paints first. Filenames carry Google's content hash,
+so `.htaccess` caches them for a year. Size, weight and tracking go through tokens on `:root`
 (`--w-head`, `--track-tight/-body/-label/-wide/-wider`, `--lh-body`) which
 `.lang-ar` overrides. **Never hard-code `letter-spacing` or `font-weight:800`** —
 use the tokens, or Arabic breaks (see below).

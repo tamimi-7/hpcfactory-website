@@ -20,6 +20,11 @@ define('SITE_NAME_EN', 'High Pressure Cables Factory Co.');
 define('SITE_NAME_AR', 'مصنع كابلات الضغط العالي');
 define('SITE_SHORT', 'HPC');
 
+/* Canonical origin. Hard-coded rather than read from HTTP_HOST so social
+   crawlers and canonical tags can never be pointed elsewhere by a spoofed
+   Host header — the site only ever serves from this domain. */
+define('SITE_URL', 'https://hpcfactory.com');
+
 define('CONTACT_PHONE',     '+966 55 299 7676');
 define('CONTACT_PHONE_INTL', '966552997676');   // digits only, for tel: links
 define('CONTACT_EMAIL',     'sa@hpcfactory.com');
@@ -85,10 +90,88 @@ function asset($path) {
     return $mtime ? $path . '?v=' . $mtime : $path;
 }
 
+/**
+ * Responsive <picture> for a photo that has generated variants alongside it,
+ * named "<name>-<width>w.webp" and "<name>-<width>w.jpg".
+ *
+ * Emits a WebP <source> plus a JPEG <img> fallback, and degrades to a plain
+ * <img> on the original if no variants are present — so adding a new photo
+ * without generating variants still renders, just uncompressed.
+ *
+ * The "w" in the suffix matters: a bare "-320" would collide with real names
+ * that end in digits, such as iso-9001.jpg.
+ *
+ * @param string $src Path to the ORIGINAL, relative to the site root.
+ * @param string $alt Empty string for decorative images.
+ * @param array  $o   widths, sizes, class, loading, orig_width, fetchpriority, decoding
+ */
+function photo($src, $alt, array $o = []) {
+    $widths = $o['widths'] ?? [480, 960, 1440];
+    $sizes  = $o['sizes']  ?? '100vw';
+    $base   = preg_replace('/\.(jpe?g|png)$/i', '', $src);
+    $ext    = pathinfo($src, PATHINFO_EXTENSION);
+    $root   = __DIR__ . '/../';
+
+    $webp = $fallback = [];
+    foreach ($widths as $w) {
+        $wp = $base . '-' . $w . 'w.webp';
+        $jp = $base . '-' . $w . 'w.' . $ext;
+        if (is_file($root . $wp)) { $webp[]     = $wp . ' ' . $w . 'w'; }
+        if (is_file($root . $jp)) { $fallback[] = $jp . ' ' . $w . 'w'; }
+    }
+    if (!empty($o['orig_width'])) {
+        $fallback[] = $src . ' ' . (int)$o['orig_width'] . 'w';
+    }
+
+    $attr = ' src="' . e($src) . '" alt="' . e($alt) . '"'
+          . ' loading="' . e($o['loading'] ?? 'lazy') . '"'
+          . (isset($o['class'])         ? ' class="' . e($o['class']) . '"' : '')
+          . (isset($o['fetchpriority']) ? ' fetchpriority="' . e($o['fetchpriority']) . '"' : '')
+          . (isset($o['decoding'])      ? ' decoding="' . e($o['decoding']) . '"' : '')
+          . ($alt === '' ? ' aria-hidden="true"' : '');
+    if ($fallback) {
+        $attr .= ' srcset="' . e(implode(', ', $fallback)) . '" sizes="' . e($sizes) . '"';
+    }
+
+    if (!$webp) {
+        return '<img' . $attr . '>';
+    }
+    return '<picture><source type="image/webp" srcset="' . e(implode(', ', $webp))
+         . '" sizes="' . e($sizes) . '"><img' . $attr . '></picture>';
+}
+
 /** Toggle-language link for the current page. */
 function lang_switch_url($to) {
     $path = strtok($_SERVER['REQUEST_URI'], '?');
     return $path . '?lang=' . $to;
+}
+
+/** Absolute URL on the canonical domain — og: and canonical cannot be relative. */
+function abs_url($path = '') {
+    return rtrim(SITE_URL, '/') . '/' . ltrim($path, '/');
+}
+
+/**
+ * Canonical URL of the current request. Drops ?lang (the language lives in a
+ * cookie, so both languages share one URL) but keeps ?id, which selects a
+ * genuinely different page.
+ */
+function canonical_url() {
+    $path = ltrim(strtok($_SERVER['REQUEST_URI'] ?? '/', '?'), '/');
+    // "/" and "/index.php" are the same page — collapse to the bare domain so
+    // the home page does not advertise two canonical URLs
+    if ($path === 'index.php') { $path = ''; }
+    $url  = abs_url($path);
+    if (!empty($_GET['id'])) {
+        $url .= '?id=' . rawurlencode(preg_replace('/[^a-z0-9\-]/', '', $_GET['id']));
+    }
+    return $url;
+}
+
+/** Canonical URL pinned to one language, for hreflang alternates. */
+function hreflang_url($lang) {
+    $url = canonical_url();
+    return $url . (strpos($url, '?') === false ? '?' : '&') . 'lang=' . $lang;
 }
 
 /* ----------------------------------------------------------------

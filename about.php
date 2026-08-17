@@ -6,17 +6,13 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ===================== PAGE HERO ===================== -->
-<section class="page-hero">
-  <div class="container">
-    <span class="page-hero__eyebrow"><?= e(t('about_label')) ?></span>
-    <h1><?= e(t('about_title')) ?></h1>
-    <p><?= e(t('who_text')) ?></p>
-    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
-      <a href="index.php"><?= e(t('nav_home')) ?></a>
-      <?= icon('chevron') ?><span><?= e(t('nav_about')) ?></span>
-    </nav>
-  </div>
-</section>
+<?php
+$HERO_EYEBROW = t('about_label');
+$HERO_TITLE   = t('about_title');
+$HERO_TEXT    = t('who_text');
+$HERO_CRUMB   = t('nav_about');
+require __DIR__ . '/includes/page-hero.php';
+?>
 
 <!-- ===================== ABOUT SPLIT ===================== -->
 <section class="section">
@@ -38,7 +34,9 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="split__media reveal" data-d="2">
       <div class="media-frame media-frame--photo">
-        <img src="assets/images/facility/wire-drawing-line.jpg" alt="<?= e(tf(['en' => 'Wire drawing line inside the factory', 'ar' => 'خط سحب الأسلاك داخل المصنع'])) ?>">
+        <?= photo('assets/images/facility/wire-drawing-line.jpg',
+              tf(['en' => 'Wire drawing line inside the factory', 'ar' => 'خط سحب الأسلاك داخل المصنع']),
+              ['sizes' => '(max-width:1024px) 92vw, 570px', 'loading' => 'eager']) ?>
       </div>
       <div class="split__badge"><b>KSA</b><span><?= e(tf(['en' => 'Made in Riyadh', 'ar' => 'صُنع في الرياض'])) ?></span></div>
     </div>
@@ -66,7 +64,8 @@ require __DIR__ . '/includes/header.php';
     <div class="gallery-grid reveal" data-d="2">
       <?php foreach ($GALLERY as $g): ?>
         <figure>
-          <img src="assets/images/facility/<?= e($g['img']) ?>" alt="<?= e(tf($g['cap'])) ?>" loading="lazy">
+          <?= photo('assets/images/facility/' . $g['img'], tf($g['cap']),
+                ['sizes' => '(max-width:520px) 92vw, (max-width:900px) 46vw, 380px']) ?>
           <figcaption><?= e(tf($g['cap'])) ?></figcaption>
         </figure>
       <?php endforeach; ?>

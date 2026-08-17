@@ -15,8 +15,17 @@ Options -Indexes
     ExpiresActive On
     ExpiresByType image/jpeg  "access plus 30 days"
     ExpiresByType image/png   "access plus 30 days"
+    ExpiresByType image/webp  "access plus 30 days"
     ExpiresByType image/svg+xml "access plus 30 days"
     ExpiresByType video/mp4   "access plus 30 days"
     ExpiresByType text/css    "access plus 7 days"
     ExpiresByType application/javascript "access plus 7 days"
+    # font filenames carry Google's content hash, so they never change contents
+    ExpiresByType font/woff2  "access plus 1 year"
+</IfModule>
+
+# Some hosts do not know these types yet
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+    AddType font/woff2 .woff2
 </IfModule>

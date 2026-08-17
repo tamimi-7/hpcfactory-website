@@ -10,7 +10,9 @@ require __DIR__ . '/includes/header.php';
 <section class="intro" id="intro" aria-label="<?= e(tf(['en' => 'Introduction', 'ar' => 'مقدمة'])) ?>">
   <div class="intro__stage">
     <div class="intro__img-wrap">
-      <img class="intro__img" src="assets/images/facility/factory-panorama.jpg" alt="" aria-hidden="true">
+      <?= photo('assets/images/facility/factory-panorama.jpg', '', [
+            'class' => 'intro__img', 'sizes' => '100vw', 'loading' => 'eager',
+            'fetchpriority' => 'high', 'orig_width' => 1800]) ?>
     </div>
     <div class="intro__veil"></div>
     <div class="intro__content">
@@ -46,7 +48,9 @@ require __DIR__ . '/includes/header.php';
 
     <div class="hero__art reveal" data-d="2">
       <div class="hero__card hero__card--photo">
-        <img src="assets/images/facility/team-operations.jpg" alt="<?= e(tf(['en' => 'Our team operating the production line', 'ar' => 'فريقنا يشغّل خط الإنتاج'])) ?>">
+        <?= photo('assets/images/facility/team-operations.jpg',
+              tf(['en' => 'Our team operating the production line', 'ar' => 'فريقنا يشغّل خط الإنتاج']),
+              ['sizes' => '(max-width:1024px) 90vw, 440px', 'loading' => 'eager']) ?>
         <div class="hero__card-cap">
           <strong><?= e(tf(['en' => 'Inside Our Riyadh Facility', 'ar' => 'داخل منشأتنا في الرياض'])) ?></strong>
           <span dir="ltr">HPC</span>
@@ -97,7 +101,9 @@ require __DIR__ . '/includes/header.php';
     </div>
     <div class="split__media reveal" data-d="2">
       <div class="media-frame media-frame--photo">
-        <img src="assets/images/facility/factory-floor.jpg" alt="<?= e(tf(['en' => 'Production floor at High Pressure Cables Factory', 'ar' => 'صالة الإنتاج في مصنع كابلات الضغط العالي'])) ?>">
+        <?= photo('assets/images/facility/factory-floor.jpg',
+              tf(['en' => 'Production floor at High Pressure Cables Factory', 'ar' => 'صالة الإنتاج في مصنع كابلات الضغط العالي']),
+              ['sizes' => '(max-width:1024px) 92vw, 570px']) ?>
       </div>
       <div class="split__badge"><b>ISO</b><span><?= e(tf(['en' => '& SASO Certified', 'ar' => 'ومعتمد من الساسو'])) ?></span></div>
     </div>
@@ -113,7 +119,8 @@ require __DIR__ . '/includes/header.php';
       <p class="sec-sub"><?= e(t('video_subtitle')) ?></p>
     </div>
     <div class="video-frame reveal" data-d="2">
-      <video controls playsinline preload="metadata" poster="assets/images/facility/factory-panorama.jpg">
+      <?php /* 960w poster, not the 316KB original — a poster is fetched eagerly */ ?>
+      <video controls playsinline preload="metadata" poster="assets/images/facility/factory-panorama-960w.jpg">
         <source src="assets/media/factory.mp4" type="video/mp4">
       </video>
     </div>

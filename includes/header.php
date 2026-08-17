@@ -35,9 +35,37 @@ $ABOUT_LINKS = [
     <meta name="description" content="<?= e($PAGE_DESC) ?>">
     <meta name="theme-color" content="#0a2342">
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="canonical" href="<?= e(canonical_url()) ?>">
+    <link rel="alternate" hreflang="en" href="<?= e(hreflang_url('en')) ?>">
+    <link rel="alternate" hreflang="ar" href="<?= e(hreflang_url('ar')) ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= e(canonical_url()) ?>">
+
+    <!-- Social preview. Without these, sharing a link on WhatsApp or LinkedIn
+         renders a blank card. The share images are per-language 1200×630. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="<?= e(tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR])) ?>">
+    <meta property="og:locale" content="<?= $IS_RTL ? 'ar_SA' : 'en_US' ?>">
+    <meta property="og:locale:alternate" content="<?= $IS_RTL ? 'en_US' : 'ar_SA' ?>">
+    <meta property="og:title" content="<?= e($PAGE_TITLE) ?>">
+    <meta property="og:description" content="<?= e($PAGE_DESC) ?>">
+    <meta property="og:url" content="<?= e(canonical_url()) ?>">
+    <meta property="og:image" content="<?= e(abs_url($IS_RTL ? 'assets/images/share-ar.jpg' : 'assets/images/share.jpg')) ?>">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="<?= e(tf(['en' => SITE_NAME_EN, 'ar' => SITE_NAME_AR])) ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= e($PAGE_TITLE) ?>">
+    <meta name="twitter:description" content="<?= e($PAGE_DESC) ?>">
+    <meta name="twitter:image" content="<?= e(abs_url($IS_RTL ? 'assets/images/share-ar.jpg' : 'assets/images/share.jpg')) ?>">
+
+    <?php /* fonts are self-hosted; preload only what this language paints first */ ?>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-latin-400-800.woff2" crossorigin>
+    <?php if ($IS_RTL): ?>
+      <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-arabic-arabic-400.woff2" crossorigin>
+      <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plex-arabic-arabic-700.woff2" crossorigin>
+    <?php endif; ?>
     <link rel="stylesheet" href="<?= e(asset('assets/css/style.css')) ?>">
 </head>
 <body class="lang-<?= e($LANG) ?><?= !empty($BODY_CLASS) ? ' ' . e($BODY_CLASS) : '' ?>" data-dir="<?= e($DIR) ?>">

@@ -6,17 +6,13 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ===================== PAGE HERO ===================== -->
-<section class="page-hero">
-  <div class="container">
-    <span class="page-hero__eyebrow"><?= e(t('products_label')) ?></span>
-    <h1><?= e(t('products_title')) ?></h1>
-    <p><?= e(t('products_subtitle')) ?></p>
-    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
-      <a href="index.php"><?= e(t('nav_home')) ?></a>
-      <?= icon('chevron') ?><span><?= e(t('nav_products')) ?></span>
-    </nav>
-  </div>
-</section>
+<?php
+$HERO_EYEBROW = t('products_label');
+$HERO_TITLE   = t('products_title');
+$HERO_TEXT    = t('products_subtitle');
+$HERO_CRUMB   = t('nav_products');
+require __DIR__ . '/includes/page-hero.php';
+?>
 
 <!-- ===================== PRODUCTS GRID ===================== -->
 <section class="section">

@@ -2,6 +2,46 @@
    High Pressure Cables Factory — stylesheet
    ================================================================= */
 
+/* -----------------------------------------------------------------
+   Self-hosted fonts. Previously two extra connections to
+   fonts.googleapis.com + fonts.gstatic.com before a single glyph could
+   render; these files are served from our own origin instead.
+   Inter ships as one variable file per subset (400–800 in one download);
+   IBM Plex Sans Arabic has no variable build, so it is one file per weight,
+   arabic subset only — Latin inside Arabic pages falls through to Inter.
+   Filenames carry Google's content hash, so .htaccess caches them a year.
+   ----------------------------------------------------------------- */
+@font-face{
+  font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;
+  src:url('../fonts/inter-latin-400-800.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;
+  src:url('../fonts/inter-latin-ext-400-800.woff2') format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face{
+  font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:400;font-display:swap;
+  src:url('../fonts/plex-arabic-arabic-400.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+@font-face{
+  font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:500;font-display:swap;
+  src:url('../fonts/plex-arabic-arabic-500.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+@font-face{
+  font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;
+  src:url('../fonts/plex-arabic-arabic-600.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+@font-face{
+  font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:700;font-display:swap;
+  src:url('../fonts/plex-arabic-arabic-700.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+}
+
 :root{
   /* palette */
   --navy-900:#0a2342;
@@ -86,6 +126,10 @@ body{
 /* headings/anchors clear the sticky bar when jumped to */
 section[id],div[id]{scroll-margin-top:104px}
 img{max-width:100%;display:block}
+/* photo() wraps images in <picture>; display:contents keeps that wrapper out of
+   the box tree so rules written against the <img> (width/height:100%,
+   aspect-ratio, object-fit) still resolve against the real parent */
+picture{display:contents}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none}
@@ -194,13 +238,13 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.18;color:var(--navy-900);
 .header.is-open{background:var(--nav-solid);border-bottom-color:var(--nav-line)}
 
 .header__grid{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;
-  min-height:68px;transition:min-height .35s cubic-bezier(.32,.72,0,1)}
-.header.is-scrolled .header__grid{min-height:60px}
+  min-height:82px;transition:min-height .35s cubic-bezier(.32,.72,0,1)}
+.header.is-scrolled .header__grid{min-height:68px}
 
 .brand{display:inline-flex;align-items:center}
-.brand__logo{height:42px;width:auto;max-width:none;display:block;background:#fff;
-  border-radius:8px;padding:5px 12px;transition:height .35s cubic-bezier(.32,.72,0,1)}
-.header.is-scrolled .brand__logo{height:36px}
+.brand__logo{height:58px;width:auto;max-width:none;display:block;background:#fff;
+  border-radius:9px;padding:5px 13px;transition:height .35s cubic-bezier(.32,.72,0,1)}
+.header.is-scrolled .brand__logo{height:48px}
 
 /* ---------- nav items ---------- */
 .nav{justify-self:center}
@@ -645,6 +689,27 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.18;color:var(--navy-900);
 .page-hero__crumbs svg{width:14px;height:14px}
 [dir=rtl] .page-hero__crumbs svg{transform:rotate(180deg)}
 
+/* the text alone left the opposite half of the band empty — worse in RTL,
+   where it hugs the right edge. A facts panel balances it on both sides. */
+.page-hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.page-hero__facts{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:var(--radius-lg);padding:26px 28px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:0 18px 44px rgba(0,0,0,.18);
+  display:grid;grid-template-columns:1fr 1fr;gap:22px 20px;
+}
+.page-hero__fact{min-width:0}
+.page-hero__fact b{display:block;font-family:var(--font-head);font-weight:var(--w-head);
+  font-size:1.7rem;line-height:1;color:#fff;letter-spacing:var(--track-tight);
+  font-variant-numeric:tabular-nums}
+.page-hero__fact span{display:block;margin-top:8px;font-size:.82rem;line-height:1.55;color:#bcd0ee}
+@media (max-width:900px){
+  .page-hero__grid{grid-template-columns:1fr;gap:34px}
+  .page-hero__facts{max-width:520px}
+}
+@media (max-width:560px){ .page-hero__facts{padding:20px 22px;gap:18px 16px} }
+
 /* =================================================================
    To-top button
    ================================================================= */
@@ -740,8 +805,8 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.18;color:var(--navy-900);
   .cta-band{padding:34px 24px}
   .sec-head{margin-bottom:38px}
   .topbar__contact .topbar__item:not(:first-child){display:none}
-  .brand__logo{height:36px;padding:4px 10px}
-  .header.is-scrolled .brand__logo{height:32px}
+  .brand__logo{height:46px;padding:4px 11px}
+  .header.is-scrolled .brand__logo{height:40px}
   .navsheet__link{font-size:1.2rem}
 }
 
@@ -782,13 +847,19 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.18;color:var(--navy-900);
    is written against them, so the whole bar re-themes with no duplicate CSS. */
 body.has-intro.at-top .header{
   --nav-fg:#fff;
-  --nav-fg-soft:rgba(230,238,250,.72);
+  --nav-fg-soft:rgba(230,238,250,.8);
   --nav-accent:var(--accent-bright);
   --nav-line:rgba(255,255,255,.14);
-  --nav-hover:rgba(255,255,255,.10);
-  --nav-glass:rgba(10,35,66,.5);
-  --nav-solid:rgba(9,26,50,.92);
+  --nav-hover:rgba(255,255,255,.12);
+  /* Solid brand navy, matching the top bar so the two read as one dark band.
+     A translucent navy does NOT work here: at 50% over the bright intro photo,
+     with saturate(180%) on top, it washed out to a pale grey-lavender. */
+  --nav-glass:var(--navy-900);
+  --nav-solid:rgba(9,26,50,.97);
   --nav-shadow:0 24px 60px rgba(0,0,0,.45);
+  /* nothing translucent left to blur */
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
 }
 body.has-intro.at-top .brand__logo{box-shadow:0 10px 26px rgba(0,0,0,.4)}
 

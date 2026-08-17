@@ -61,17 +61,13 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <!-- ===================== PAGE HERO ===================== -->
-<section class="page-hero">
-  <div class="container">
-    <span class="page-hero__eyebrow"><?= e(t('contact_label')) ?></span>
-    <h1><?= e(t('contact_title')) ?></h1>
-    <p><?= e(t('contact_subtitle')) ?></p>
-    <nav class="page-hero__crumbs" aria-label="Breadcrumb">
-      <a href="index.php"><?= e(t('nav_home')) ?></a>
-      <?= icon('chevron') ?><span><?= e(t('nav_contact')) ?></span>
-    </nav>
-  </div>
-</section>
+<?php
+$HERO_EYEBROW = t('contact_label');
+$HERO_TITLE   = t('contact_title');
+$HERO_TEXT    = t('contact_subtitle');
+$HERO_CRUMB   = t('nav_contact');
+require __DIR__ . '/includes/page-hero.php';
+?>
 
 <!-- ===================== CONTACT ===================== -->
 <section class="section">

@@ -23,7 +23,8 @@
         <article class="certcard reveal" data-d="<?= $i ?>">
           <a class="certcard__doc" href="<?= e($pdf) ?>" target="_blank" rel="noopener"
              aria-label="<?= e(t('cert_view')) ?>: <?= e($alt) ?>">
-            <img src="<?= e($jpg) ?>" alt="<?= e($alt) ?>" loading="lazy" width="800" height="1131">
+            <?php /* rendered at 64x88 — serve a 160w/320w variant, not the 800px scan */ ?>
+            <?= photo($jpg, $alt, ['widths' => [160, 320], 'sizes' => '64px']) ?>
           </a>
           <div class="certcard__body">
             <div class="certcard__head">
