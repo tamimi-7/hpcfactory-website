@@ -547,6 +547,25 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.18;color:var(--navy-900);
 .spec-table th{text-align:start;font-family:var(--font-head);font-weight:600;color:var(--navy-900);padding:14px 18px;width:38%;vertical-align:top;font-size:.94rem}
 .spec-table td{padding:14px 18px;color:var(--muted);font-size:.95rem;vertical-align:top}
 
+/* Standard sizes (product.php). Wide tables scroll inside their frame on small
+   screens so the page itself never scrolls sideways. Cells are dir="ltr" so
+   "2 × 1.5" and "4.6 × 7.5" never reverse on Arabic pages. */
+.sizes{padding-top:8px}
+.sizes .sec-head{margin-bottom:22px}
+.sizes__scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius)}
+.sizes__table{width:100%;min-width:640px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.sizes__table thead th{background:var(--navy-900);color:#fff;font-family:var(--font-head);font-weight:600;font-size:.84rem;line-height:1.35;padding:14px 12px;text-align:center;vertical-align:bottom}
+.sizes__table td{padding:11px 12px;text-align:center;color:var(--ink);font-size:.93rem;border-top:1px solid var(--line)}
+.sizes__table tbody tr:nth-child(even) td{background:var(--bg-soft)}
+.sizes__group th{background:var(--navy-800);color:#fff;text-align:start;padding:9px 14px;font-family:var(--font-head);font-weight:600;font-size:.82rem;letter-spacing:var(--track-label);text-transform:uppercase}
+.sizes__notes{margin-top:12px;color:var(--muted);font-size:.86rem}
+.sizes__notes p+p{margin-top:4px}
+.sizes__sub{font-size:1.1rem;margin:36px 0 14px;display:flex;align-items:center;gap:11px}
+.sizes__sub .bar{width:5px;height:22px;background:var(--accent);border-radius:3px}
+.sizes__table--k{min-width:560px}
+.sizes__table--k th{background:var(--navy-900);color:#fff;text-align:start;padding:12px 14px;font-family:var(--font-head);font-weight:600;font-size:.86rem;white-space:nowrap}
+.sizes__table--k tr:last-child td{background:var(--bg-soft);font-weight:700;color:var(--navy-900)}
+
 .product-cta{margin-top:38px;background:linear-gradient(150deg,#0f2c52,#0a2342);color:#fff;border-radius:var(--radius-lg);padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .product-cta h3{color:#fff;font-size:1.22rem;margin-bottom:6px}
 .product-cta p{color:#c7d4e8;font-size:.96rem}

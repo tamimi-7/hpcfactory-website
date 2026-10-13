@@ -1,7 +1,9 @@
 <?php
 require_once __DIR__ . '/includes/config.php';
+require_once __DIR__ . '/includes/sizes.php';
 
-$id = isset($_GET['id']) ? preg_replace('/[^a-z0-9\-]/', '', $_GET['id']) : '';
+// is_string: ?id[]=x would otherwise reach the array lookups below as an array and fatal
+$id = isset($_GET['id']) && is_string($_GET['id']) ? preg_replace('/[^a-z0-9\-]/', '', $_GET['id']) : '';
 if ($id === '' || !isset($PRODUCTS[$id])) {
     // Unknown product → send back to the listing
     header('Location: products.php');
@@ -80,6 +82,64 @@ require __DIR__ . '/includes/header.php';
     </div>
   </div>
 </section>
+
+<?php if (!empty($SIZE_TABLES[$id])): $sz = $SIZE_TABLES[$id]; ?>
+<!-- ===================== STANDARD SIZES ===================== -->
+<section class="section section--tight sizes" id="sizes">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow"><?= e(t('sizes_label')) ?></span>
+      <h2 class="sec-title"><?= e(t('sizes_title')) ?></h2>
+    </div>
+
+    <div class="sizes__scroll reveal">
+      <table class="sizes__table">
+        <thead>
+          <tr>
+            <?php foreach ($sz['columns'] as $col): ?>
+              <th scope="col"><?= e(tf($col)) ?></th>
+            <?php endforeach; ?>
+          </tr>
+        </thead>
+        <tbody>
+        <?php $group = null; foreach ($sz['rows'] as $row): ?>
+          <?php if ($row['group'] && $row['group']['en'] !== $group): $group = $row['group']['en']; ?>
+            <tr class="sizes__group"><th colspan="<?= count($sz['columns']) ?>" scope="rowgroup"><?= e(tf($row['group'])) ?></th></tr>
+          <?php endif; ?>
+          <tr>
+            <?php foreach ($row['cells'] as $cell): ?>
+              <td dir="ltr"><?= e($cell) ?></td>
+            <?php endforeach; ?>
+          </tr>
+        <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+
+    <?php if (!empty($sz['notes'])): ?>
+      <div class="sizes__notes">
+        <?php foreach ($sz['notes'] as $note): ?><p><?= e(tf($note)) ?></p><?php endforeach; ?>
+      </div>
+    <?php endif; ?>
+
+    <?php if (!empty($sz['correction'])): ?>
+      <h3 class="sizes__sub"><span class="bar"></span><?= e(t('sizes_correction')) ?></h3>
+      <div class="sizes__scroll">
+        <table class="sizes__table sizes__table--k">
+          <tr>
+            <th scope="row"><?= e(t('sizes_ambient')) ?></th>
+            <?php foreach ($sz['correction']['temps'] as $deg): ?><td dir="ltr"><?= e($deg) ?>°C</td><?php endforeach; ?>
+          </tr>
+          <tr>
+            <th scope="row"><?= e(t('sizes_factor')) ?></th>
+            <?php foreach ($sz['correction']['factors'] as $k): ?><td dir="ltr"><?= e($k) ?></td><?php endforeach; ?>
+          </tr>
+        </table>
+      </div>
+    <?php endif; ?>
+  </div>
+</section>
+<?php endif; ?>
 
 <!-- ===================== RELATED PRODUCTS ===================== -->
 <section class="section section--soft section--tight">

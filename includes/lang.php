@@ -88,6 +88,11 @@ $TRANSLATIONS = [
     'back_to_products'  => 'Back to all products',
     'product_cta_title' => 'Need this product for your project?',
     'product_cta_text'  => 'Contact our sales team for sizes, colours, lengths and pricing.',
+    'sizes_label'       => 'Product Data',
+    'sizes_title'       => 'Standard Sizes',
+    'sizes_correction'  => 'Correction factor for ambient temperature',
+    'sizes_ambient'     => 'Ambient temperature',
+    'sizes_factor'      => 'Correction factor',
 
     /* stats */
     'stats_title'       => 'Standards We Are Proud Of',
@@ -231,6 +236,11 @@ $TRANSLATIONS = [
     'back_to_products'  => 'العودة إلى جميع المنتجات',
     'product_cta_title' => 'تحتاج هذا المنتج لمشروعك؟',
     'product_cta_text'  => 'تواصل مع فريق المبيعات لمعرفة المقاسات والألوان والأطوال والأسعار.',
+    'sizes_label'       => 'بيانات المنتج',
+    'sizes_title'       => 'المقاسات القياسية',
+    'sizes_correction'  => 'معامل التصحيح حسب درجة الحرارة المحيطة',
+    'sizes_ambient'     => 'درجة الحرارة المحيطة',
+    'sizes_factor'      => 'معامل التصحيح',
 
     /* stats */
     'stats_title'       => 'معايير نفخر بها',

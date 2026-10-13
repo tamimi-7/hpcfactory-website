@@ -88,6 +88,7 @@ includes/
   footer.php         Footer
   certifications.php Shared certifications section (used by index + about)
   icons.php          Inline SVG icon helper — icon('name', 'css-class')
+  sizes.php          GENERATED — standard size tables for product.php (see below)
 
 assets/
   css/style.css              Everything. @font-face, brand + type tokens at the top
@@ -117,6 +118,25 @@ Almost all content lives in **two files**:
 Products and certificates are plain PHP arrays. Add an entry and it appears on
 the listing, the detail page, the footer **and the Products drop-down menu**
 automatically.
+
+### Standard sizes
+
+The "Standard Sizes" table on each product page comes from
+`includes/sizes.php`, which is **generated** — do not edit it by hand. It is
+built from the same spreadsheet as the printed catalogue, so the website and
+the PDF always show the same numbers:
+
+```bash
+cd C:\Users\ARTHUR\catalogue
+# edit src/product-data.xlsx, then:
+python make_web_sizes.py          # rewrites ..\hpcfactory-website\includes\sizes.php
+```
+
+Commit and push the website repo as usual. A product with no entry in
+`$SIZE_TABLES` simply shows no sizes section.
+
+جدول «المقاسات القياسية» في صفحة كل منتج يتولّد من نفس ملف إكسل الكتالوج
+المطبوع — عدّل الإكسل وشغّل `python make_web_sizes.py` ثم ارفع التعديل.
 
 ### Navigation
 
