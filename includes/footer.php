@@ -16,6 +16,9 @@
                 <li><a href="index.php"><?= e(t('nav_home')) ?></a></li>
                 <li><a href="about.php"><?= e(t('nav_about')) ?></a></li>
                 <li><a href="products.php"><?= e(t('nav_products')) ?></a></li>
+                <?php if (catalogue_mb()): ?>
+                <li><a href="<?= e(asset(CATALOGUE_PDF)) ?>" target="_blank" rel="noopener"><?= e(t('cat_link')) ?></a></li>
+                <?php endif; ?>
                 <li><a href="index.php#certifications"><?= e(t('nav_certs')) ?></a></li>
                 <li><a href="contact.php"><?= e(t('nav_contact')) ?></a></li>
             </ul>

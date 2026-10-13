@@ -137,6 +137,12 @@ require __DIR__ . '/includes/header.php';
         </table>
       </div>
     <?php endif; ?>
+
+    <?php if (catalogue_mb()): ?>
+      <p class="sizes__cat">
+        <a class="pcard__link" href="<?= e(asset(CATALOGUE_PDF)) ?>" target="_blank" rel="noopener"><?= icon('download', 'ic-down') ?><?= e(t('cat_link')) ?></a>
+      </p>
+    <?php endif; ?>
   </div>
 </section>
 <?php endif; ?>

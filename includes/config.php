@@ -29,6 +29,17 @@ define('CONTACT_PHONE',     '+966 55 299 7676');
 define('CONTACT_PHONE_INTL', '966552997676');   // digits only, for tel: links
 define('CONTACT_EMAIL',     'sa@hpcfactory.com');
 
+/* Printed product catalogue, published from the catalogue project by
+   make_web_sizes.py. The download panels hide themselves if the file is absent. */
+define('CATALOGUE_PDF',   'assets/catalogue/HPC-Catalogue-2026.pdf');
+define('CATALOGUE_PAGES', 44);
+
+/** Catalogue file size in MB for the download label, or null when not published. */
+function catalogue_mb() {
+    $bytes = @filesize(__DIR__ . '/../' . CATALOGUE_PDF);
+    return $bytes ? round($bytes / 1048576, 1) : null;
+}
+
 /* ----------------------------------------------------------------
  * Language detection (en | ar) with cookie persistence
  * ---------------------------------------------------------------- */
@@ -162,7 +173,7 @@ function canonical_url() {
     // the home page does not advertise two canonical URLs
     if ($path === 'index.php') { $path = ''; }
     $url  = abs_url($path);
-    if (!empty($_GET['id'])) {
+    if (!empty($_GET['id']) && is_string($_GET['id'])) {   // ?id[]=x must not fatal every page
         $url .= '?id=' . rawurlencode(preg_replace('/[^a-z0-9\-]/', '', $_GET['id']));
     }
     return $url;

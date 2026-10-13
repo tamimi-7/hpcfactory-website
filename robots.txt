@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /data/
+Disallow: /includes/
+
+Sitemap: https://hpcfactory.com/sitemap.xml

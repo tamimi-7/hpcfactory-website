@@ -94,6 +94,14 @@ $TRANSLATIONS = [
     'sizes_ambient'     => 'Ambient temperature',
     'sizes_factor'      => 'Correction factor',
 
+    /* catalogue download */
+    'cat_label'         => 'Product Catalogue',
+    'cat_title'         => 'Download the full catalogue',
+    'cat_text'          => 'All five product families with technical specifications, standard size tables and engineering appendices — in English and Arabic.',
+    'cat_button'        => 'Download PDF',
+    'cat_pages'         => 'pages',
+    'cat_link'          => 'Full catalogue (PDF)',
+
     /* stats */
     'stats_title'       => 'Standards We Are Proud Of',
 
@@ -241,6 +249,14 @@ $TRANSLATIONS = [
     'sizes_correction'  => 'معامل التصحيح حسب درجة الحرارة المحيطة',
     'sizes_ambient'     => 'درجة الحرارة المحيطة',
     'sizes_factor'      => 'معامل التصحيح',
+
+    /* catalogue download */
+    'cat_label'         => 'كتالوج المنتجات',
+    'cat_title'         => 'حمّل الكتالوج الكامل',
+    'cat_text'          => 'جميع مجموعات المنتجات الخمس مع المواصفات الفنية وجداول المقاسات القياسية والملاحق الهندسية — بالعربية والإنجليزية.',
+    'cat_button'        => 'تحميل PDF',
+    'cat_pages'         => 'صفحة',
+    'cat_link'          => 'الكتالوج الكامل (PDF)',
 
     /* stats */
     'stats_title'       => 'معايير نفخر بها',

@@ -39,6 +39,31 @@ require __DIR__ . '/includes/page-hero.php';
   </div>
 </section>
 
+<?php if ($cat_mb = catalogue_mb()): ?>
+<!-- ===================== CATALOGUE DOWNLOAD ===================== -->
+<section class="section section--tight" id="catalogue">
+  <div class="container">
+    <div class="catalogue reveal">
+      <a class="catalogue__cover" href="<?= e(asset(CATALOGUE_PDF)) ?>" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+        <picture>
+          <source srcset="<?= e(asset('assets/catalogue/cover.webp')) ?>" type="image/webp">
+          <img src="<?= e(asset('assets/catalogue/cover.jpg')) ?>" alt="" width="640" height="905" loading="lazy">
+        </picture>
+      </a>
+      <div class="catalogue__text">
+        <span class="eyebrow"><?= e(t('cat_label')) ?></span>
+        <h2><?= e(t('cat_title')) ?></h2>
+        <p><?= e(t('cat_text')) ?></p>
+        <div class="catalogue__actions">
+          <a class="btn btn--primary btn--lg" href="<?= e(asset(CATALOGUE_PDF)) ?>" target="_blank" rel="noopener"><?= e(t('cat_button')) ?><?= icon('download', 'btn-ic ic-down') ?></a>
+          <span class="catalogue__meta">PDF · <bdi><?= CATALOGUE_PAGES ?></bdi> <?= e(t('cat_pages')) ?> · <bdi><?= $cat_mb ?> MB</bdi></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<?php endif; ?>
+
 <!-- ===================== CTA ===================== -->
 <section class="section section--tight">
   <div class="container">

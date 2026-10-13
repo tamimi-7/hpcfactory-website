@@ -565,6 +565,29 @@ h1,h2,h3,h4{font-family:var(--font-head);line-height:1.18;color:var(--navy-900);
 .sizes__table--k{min-width:560px}
 .sizes__table--k th{background:var(--navy-900);color:#fff;text-align:start;padding:12px 14px;font-family:var(--font-head);font-weight:600;font-size:.86rem;white-space:nowrap}
 .sizes__table--k tr:last-child td{background:var(--bg-soft);font-weight:700;color:var(--navy-900)}
+.sizes__cat{margin-top:26px}
+
+/* Download icons point down in both languages: exempt them from the RTL
+   180° flip given to arrows, and nudge them down rather than sideways on hover */
+.btn .ic-down,[dir=rtl] .btn .btn-ic.ic-down,.pcard__link svg.ic-down,[dir=rtl] .pcard__link svg.ic-down{transform:none}
+.btn:hover .ic-down,[dir=rtl] .btn:hover .btn-ic.ic-down{transform:translateY(2px)}
+
+/* Catalogue download panel (products.php) */
+.catalogue{display:grid;grid-template-columns:200px 1fr;gap:44px;align-items:center;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-lg);padding:36px 44px}
+.catalogue__cover{display:block;border-radius:6px;overflow:hidden;box-shadow:var(--shadow);transform:rotate(-2deg);transition:var(--t)}
+[dir="rtl"] .catalogue__cover{transform:rotate(2deg)}
+.catalogue__cover:hover{transform:rotate(0) translateY(-4px);box-shadow:var(--shadow-lg)}
+.catalogue__cover img{display:block;width:100%;height:auto}
+.catalogue h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:8px 0 10px}
+.catalogue p{color:var(--muted);max-width:56ch}
+.catalogue__actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}
+.catalogue__meta{color:var(--muted);font-size:.9rem;font-weight:600}
+@media (max-width:700px){
+  .catalogue{grid-template-columns:1fr;gap:24px;padding:28px 22px;text-align:center}
+  .catalogue__cover{width:150px;margin-inline:auto}
+  .catalogue p{margin-inline:auto}
+  .catalogue__actions{justify-content:center}
+}
 
 .product-cta{margin-top:38px;background:linear-gradient(150deg,#0f2c52,#0a2342);color:#fff;border-radius:var(--radius-lg);padding:30px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .product-cta h3{color:#fff;font-size:1.22rem;margin-bottom:6px}

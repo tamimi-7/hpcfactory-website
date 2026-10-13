@@ -5,6 +5,18 @@
 # Never list directory contents
 Options -Indexes
 
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # One canonical host: www.hpcfactory.com was serving a duplicate copy of
+    # every page. 301 it to the bare domain, keeping the path and query.
+    RewriteCond %{HTTP_HOST} ^www\.hpcfactory\.com$ [NC]
+    RewriteRule ^ https://hpcfactory.com%{REQUEST_URI} [R=301,L]
+
+    # The sitemap is generated from the product data
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
 # Block direct access to logs, docs and dotfiles anywhere on the site
 <FilesMatch "\.(log|md|gitignore|htaccess)$">
     Require all denied
@@ -18,6 +30,7 @@ Options -Indexes
     ExpiresByType image/webp  "access plus 30 days"
     ExpiresByType image/svg+xml "access plus 30 days"
     ExpiresByType video/mp4   "access plus 30 days"
+    ExpiresByType application/pdf "access plus 7 days"
     ExpiresByType text/css    "access plus 7 days"
     ExpiresByType application/javascript "access plus 7 days"
     # font filenames carry Google's content hash, so they never change contents

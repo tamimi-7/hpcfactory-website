@@ -135,6 +135,21 @@ python make_web_sizes.py          # rewrites ..\hpcfactory-website\includes\size
 Commit and push the website repo as usual. A product with no entry in
 `$SIZE_TABLES` simply shows no sizes section.
 
+The same script publishes the printed catalogue: it copies the book PDF to
+`assets/catalogue/HPC-Catalogue-2026.pdf` and renders its cover to
+`assets/catalogue/cover.{webp,jpg}`. The download panel (products page), the
+link under each size table and the footer link all hide themselves if the PDF
+is missing. `CATALOGUE_PDF` / `CATALOGUE_PAGES` live in `config.php`.
+
+### Search engines
+
+- `robots.txt` — static; points crawlers at the sitemap.
+- `/sitemap.xml` — rewritten to `sitemap.php` (see `.htaccess`), built from
+  `$PRODUCTS`, so new products are listed automatically, each with its
+  `?lang=en` / `?lang=ar` alternates.
+- `www.hpcfactory.com` 301-redirects to `hpcfactory.com` (`.htaccess`), so
+  Google sees one copy of each page.
+
 جدول «المقاسات القياسية» في صفحة كل منتج يتولّد من نفس ملف إكسل الكتالوج
 المطبوع — عدّل الإكسل وشغّل `python make_web_sizes.py` ثم ارفع التعديل.
 
