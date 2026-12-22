@@ -17,15 +17,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $validEmail = filter_var($old['email'], FILTER_VALIDATE_EMAIL);
 
+    // Timing check: the form page records when it was shown (see below the
+    // POST block). Spam bots post straight to this URL in bursts with no
+    // session, or within a second of loading the page; a person cannot.
+    $shownAt  = (int)($_SESSION['contact_form_shown'] ?? 0);
+    $lastSent = (int)($_SESSION['contact_last_sent'] ?? 0);
+
     if ($hp !== '') {
         // silently treat spam as "success"
         header('Location: contact.php?sent=1');
         exit;
     }
 
-    if ($old['name'] === '' || !$validEmail || $old['message'] === '') {
+    if ($shownAt === 0 || time() - $shownAt < 3) {
+        // No record of the form being shown (bot, or the session expired while
+        // the page sat open). A person just presses Send again: the values are kept.
+        $error = tf(['en' => 'Please press Send again to confirm your message.',
+                     'ar' => 'فضلاً اضغط «إرسال» مرة أخرى لتأكيد رسالتك.']);
+    } elseif ($old['name'] === '' || !$validEmail || $old['message'] === '') {
         $error = t('form_required');
+    } elseif ($lastSent && time() - $lastSent < 30) {
+        // Same visitor again within 30 s: a double click or a bot burst. The
+        // first copy is already stored, so report success without a duplicate.
+        header('Location: contact.php?sent=1');
+        exit;
     } else {
+        $_SESSION['contact_last_sent'] = time();
         // Build a record
         $record = sprintf(
             "[%s]\nName: %s\nEmail: %s\nPhone: %s\nSubject: %s\nMessage: %s\n%s\n",
@@ -42,7 +59,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         // 2) Best-effort email (works when the server has mail configured)
         $to      = CONTACT_EMAIL;
-        $subject = 'Website enquiry: ' . ($old['subject'] !== '' ? $old['subject'] : 'New message');
+        // Line breaks in a mail subject would start new headers: flatten them
+        $oneLine = preg_replace('/[\r\n]+/', ' ', $old['subject']);
+        $subject = 'Website enquiry: ' . ($oneLine !== '' ? $oneLine : 'New message');
         $body    = "New enquiry from the website\n\n"
                  . "Name: {$old['name']}\nEmail: {$old['email']}\nPhone: {$old['phone']}\n\n"
                  . "Message:\n{$old['message']}\n";
@@ -57,6 +76,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 $sent = isset($_GET['sent']) && $_GET['sent'] === '1';
+// Remember when the form was shown, for the timing check above
+$_SESSION['contact_form_shown'] = time();
 require __DIR__ . '/includes/header.php';
 ?>
 

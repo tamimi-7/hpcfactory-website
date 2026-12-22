@@ -8,6 +8,10 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # Hostinger's Git deploy keeps the repository in public_html/.git. Nothing
+    # in it is a page: refuse it so its config, refs and objects can't be fetched.
+    RewriteRule (^|/)\.git(/|$) - [F,L,NC]
+
     # One canonical host: www.hpcfactory.com was serving a duplicate copy of
     # every page. 301 it to the bare domain, keeping the path and query.
     RewriteCond %{HTTP_HOST} ^www\.hpcfactory\.com$ [NC]
@@ -21,6 +25,13 @@ Options -Indexes
 <FilesMatch "\.(log|md|gitignore|htaccess)$">
     Require all denied
 </FilesMatch>
+
+# Basic browser hardening
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
 
 # Sensible caching for static assets
 <IfModule mod_expires.c>
